@@ -68,7 +68,7 @@ export function Hero() {
         <div className="hero-after" aria-hidden="true">
           <p className="eyebrow">Welcome to</p>
           <p className="after-t">RASA World</p>
-          <p className="after-d">Where technology and entertainment collide.<br />The platform for scaling live experiences.</p>
+          <p className="after-d">Where technology and entertainment collide.{" "}<br />The platform for scaling live experiences.</p>
         </div>
         <nav className="hud" aria-label="The three parts of RASA World">
           {HUD.map((h) => (
