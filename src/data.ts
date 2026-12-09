@@ -88,7 +88,7 @@ export const VENUES = [
 export const PILLARS = [
   { n: "/01 RASA Creates", t: "Original entertainment built to travel.", d: "We create original festivals and live entertainment brands, with formats built to grow across cities.", go: "See the IPs", href: "#universes", img: `${R}/__l5e/assets-v1/ef782cdc-1af4-4d54-98de-c001bfa7549a/pier-play-crowd.webp` },
   { n: "/02 Atelier by RASA", t: "Brand strategy and live production.", d: "We design and produce experiences for brands, using the creative expertise, technology and production capabilities behind our own events.", go: "About Atelier", href: `${B}pages/atelier.html`, img: `${R}/assets/stats-google-hd-t8VwnFEH.webp` },
-  { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah/phones-passes.webp`, contain: true },
+  { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah/phones-passes.webp`, contain: true, fx: "passes" },
 ];
 
 export const NUMBERS = [

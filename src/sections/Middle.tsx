@@ -11,7 +11,7 @@ export function WhatWeDo() {
         <div className="pl-grid">
           {PILLARS.map((p, i) => (
             <a key={p.n} className={`pl-card${("contain" in p && p.contain) ? " pl-ui" : ""}`} href={p.href} style={{ "--i": i } as React.CSSProperties}>
-              <span className="pl-ph"><img src={p.img} alt="" loading="lazy" decoding="async" /></span>
+              <span className="pl-ph">{("fx" in p && p.fx) ? <span className="pl-tfx" data-tfx={p.fx as string} /> : <img src={p.img} alt="" loading="lazy" decoding="async" />}</span>
               <span className="pl-glare" aria-hidden="true" />
               <span className="pl-copy">
                 <span className="pl-n">{p.n}</span>
@@ -97,7 +97,7 @@ const OPH_OUT = ["1:1 communication", "Concierge and tables", "Human routing"];
 const OPH_CARDS = [
   { t: "Customer Data Platform", d: "Every guest, check-in and table in one profile.", imgs: [`${B}assets/img/final/tabulah/dashboard-app.webp`] },
   { t: "Marketing and Sales", d: "Campaigns, text blasts and offers by audience.", imgs: [`${B}assets/img/final/tabulah/sales-reporting.webp`, `${B}assets/img/final/tabulah/ophelia-segments.webp`] },
-  { t: "Consumer Portal", d: "Passes, requests and reservations on the phone.", imgs: [`${B}assets/img/final/tabulah/phones-passes.webp`] },
+  { t: "Consumer Portal", d: "Passes, requests and reservations on the phone.", imgs: [`${B}assets/img/final/tabulah/phones-passes.webp`], fx: "passes" },
 ];
 const OPH_CHIPS = ["Events", "Ticket sales", "RSVP", "Marketing", "Tables", "VIP", "Guest lists", "Access", "Reporting"];
 
@@ -130,7 +130,7 @@ function Ophelia() {
             <p className="tf-k">{String(i + 1).padStart(2, "0")}</p>
             <h3 className="oph-ct">{c.t}</h3>
             <p className="tf-d">{c.d}</p>
-            <figure className={`oph-img n${c.imgs.length}`}>{c.imgs.map((s) => <img key={s} src={s} alt="" loading="lazy" decoding="async" />)}</figure>
+            {("fx" in c && c.fx) ? <figure className="oph-img oph-fx" data-tfx={c.fx as string} aria-hidden="true" /> : <figure className={`oph-img n${c.imgs.length}`}>{c.imgs.map((s) => <img key={s} src={s} alt="" loading="lazy" decoding="async" />)}</figure>}
           </li>
         ))}
       </ul>
