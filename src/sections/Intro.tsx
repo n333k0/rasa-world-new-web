@@ -3,6 +3,8 @@ import { SLIDES, SLATE, FOOTPRINT_LINES, VENUES, B } from "../data";
 import { Arrow, Acc } from "../components/ui";
 
 const DUR = 5200; // ms per slide
+// v2: Chloe's "Neeko 4.0" intro: each slide is the name and its one line (Launch / Scale / Automate was the older 2.0 copy)
+const V2 = import.meta.env.VITE_VARIANT === "v2";
 
 /**
  * The intro block (owner, 2026-12-09: "the three blocks could be just one block, and the texts moving like a slider, without
@@ -65,8 +67,8 @@ export function Slides() {
           <div className="sl-copy" aria-live="polite">
             {SLIDES.map((s, i) => (
               <div key={s.k} className={`sl-txt${i === cur ? " on" : ""}`} aria-hidden={i !== cur}>
-                <p className="sl-k"><span>{String(i + 1).padStart(2, "0")}</span>{s.n}</p>
-                <h2 className="sl-t">{s.t}</h2>
+                <p className="sl-k"><span>{String(i + 1).padStart(2, "0")}</span>{V2 ? "RASA World" : s.n}</p>
+                <h2 className="sl-t">{V2 ? s.n : s.t}</h2>
                 <p className="sl-d">{s.d}</p>
                 <a className="link sl-go" href={s.href} tabIndex={i === cur ? 0 : -1}>Discover {s.n} <Arrow /></a>
               </div>
@@ -83,7 +85,7 @@ export function Slides() {
                 className={`sl-tab${i === cur ? " on" : ""}${i < cur ? " done" : ""}`}
                 onClick={() => go(i)}
               >
-                <span className="sl-tk">{s.k}</span>
+                <span className="sl-tk">{V2 ? s.n : s.k}</span>
                 <span className="sl-bar"><i key={`${cur}-${i}`} /></span>
               </button>
             ))}

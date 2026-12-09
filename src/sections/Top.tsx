@@ -52,8 +52,10 @@ export function Hero() {
         </div>
         <div className="hero-copy">
           <h1 className="hero-t">
-            <span className="ln"><span>The engine behind the future</span></span>{" "}
-            <span className="ln"><span>of <Acc>live experiences.</Acc></span></span>
+            {/* desktop: two lines; phones: "The engine behind / the future of live / experiences." */}
+            <span className="ln"><span>The engine behind<span className="hd"> the future</span></span></span>{" "}
+            <span className="ln hm" aria-hidden="true"><span>the future of <Acc>live</Acc></span></span>
+            <span className="ln"><span><span className="hd">of </span><Acc><span className="hd">live </span>experiences.</Acc></span></span>
           </h1>
           <p className="hero-sub">Bringing people together through original real-world experiences. Powered by our own software. Built to scale joy around the world.</p>
           <div className="hero-ctas">
@@ -82,6 +84,62 @@ export function Hero() {
         <div className="scroll-cue" aria-hidden="true"><span>Scroll</span><i /></div>
       </div>
       <span id="welcome" className="hero-mark" aria-hidden="true" />
+    </section>
+  );
+}
+
+/**
+ * v2 (owner, 2026-12-09: the intro "should be full screen and come after the video, before the world"): the hero splits in
+ * two. HeroFilm is the film with the headline and the logos; the intro slides follow; HeroWorld is "Welcome to RASA World",
+ * where the dust gathers into the floating system with the three names around it.
+ */
+export function HeroFilm() {
+  return (
+    <section className="hero-film" aria-label="RASA">
+      <div className="hf-film">
+        <video className="hf-v" autoPlay muted loop playsInline preload="auto" poster={HERO.poster} src={HERO.video} />
+        <div className="film-shade" aria-hidden="true" />
+      </div>
+      <div className="hero-copy">
+        <h1 className="hero-t">
+          <span className="ln"><span>The engine behind<span className="hd"> the future</span></span></span>{" "}
+          <span className="ln hm" aria-hidden="true"><span>the future of <Acc>live</Acc></span></span>
+          <span className="ln"><span><span className="hd">of </span><Acc><span className="hd">live </span>experiences.</Acc></span></span>
+        </h1>
+        <p className="hero-sub">Bringing people together through original real-world experiences. Powered by our own software. Built to scale joy around the world.</p>
+        <div className="hero-ctas">
+          <a className="cta-ghost" href="#intro">Enter RASA World <ArrowDown /></a>
+        </div>
+        <div className="logos logos-2" aria-label="Brands we have worked with">
+          <p className="logos-k">Partnering with the world's most recognized brands</p>
+          <div className="logos-row"><div className="logos-track" data-logos="0" /></div>
+          <div className="logos-row rev"><div className="logos-track" data-logos="1" /></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HeroWorld() {
+  return (
+    <section className="hero hero-world" aria-label="Welcome to RASA World">
+      <span id="welcome" className="hero-mark" aria-hidden="true" />
+      <div className="hero-pin">
+        <div className="hero-after">
+          <p className="eyebrow">Welcome to</p>
+          <h2 className="after-t">RASA World</h2>
+          <p className="after-d">Where technology and entertainment collide.{" "}<br />The platform for scaling live experiences.</p>
+        </div>
+        <nav className="hud" aria-label="The three parts of RASA World">
+          {HUD.map((h) => (
+            <a key={h.t} className={`hud-i hud-${h.pos}`} href={h.href} data-ll={h.ll}>
+              <span className="hud-k">{h.k}</span>
+              <span className="hud-t">{h.t}</span>
+              <span className="hud-d">{h.d}</span>
+            </a>
+          ))}
+        </nav>
+      </div>
     </section>
   );
 }
