@@ -194,3 +194,7 @@ html.pt-on .final .fp-land, html.pt-on.final .fp-land { opacity: 0 !important; }
 .final.inner .pg-sec:not(.pg-article) > .wrap:not(.pg-split):not(.pg-narrow) > .pg-btns { justify-content: center; }
 .final.inner .pg-stats { justify-content: center; }
 .final.inner .pg-sec:not(.pg-article) > .wrap:not(.pg-split):not(.pg-narrow) > :is(.pg-chips, .pg-k) { justify-content: center; text-align: center; margin-left: auto; margin-right: auto; }
+
+/* v2 (/final-v2/): "Demand more from life." at the top of its screen, the RASA words in points below it */
+.fv2 .v2-end { min-height: 115svh; padding-top: 14vh; place-items: start center; }
+.fv2 .v2-end .end-t { position: relative; z-index: 2; }
