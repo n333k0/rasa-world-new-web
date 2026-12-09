@@ -4,14 +4,14 @@ import { Arrow, Acc } from "../components/ui";
 
 const DUR = 5200; // ms per slide
 // v2: Chloe's "Neeko 4.0" intro: each slide is the name and its one line (Launch / Scale / Automate was the older 2.0 copy)
-const V2 = import.meta.env.VITE_VARIANT === "v2";
+const V2 = true; // both versions now use the 4.0 copy
 
 /**
  * The intro block (owner, 2026-12-09: "the three blocks could be just one block, and the texts moving like a slider, without
  * forcing you to scroll"). One card; the three lines take turns on their own, with a progress line under each (Atlas Card).
  * Hover or focus pauses it; click a line to jump to it; swipe on a phone.
  */
-export function Slides() {
+export function Slides({ embedded = false }: { embedded?: boolean }) {
   const [cur, setCur] = useState(0);
   const [paused, setPaused] = useState(false);
   const [seen, setSeen] = useState(false);
@@ -38,7 +38,7 @@ export function Slides() {
 
   return (
     <section
-      className="slides"
+      className={embedded ? "slides-in" : "slides"}
       id="intro"
       ref={ref}
       aria-roledescription="carousel"
@@ -54,7 +54,7 @@ export function Slides() {
         if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
       }}
     >
-      <div className="wrap">
+      <div className={embedded ? "sl-wrap" : "wrap"}>
         <div className="sl-card" style={{ "--dur": `${DUR}ms` } as React.CSSProperties} data-running={running ? "" : undefined}>
           <div className="sl-media">
             {SLIDES.map((s, i) => (
