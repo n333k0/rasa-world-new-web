@@ -18,8 +18,9 @@ export const NAV = [
 export const EVENT = { name: "Nights of Wonder", where: "Transamerica Pyramid", when: "Dec 10–27", href: "#monuments" };
 
 export const HERO = {
-  video: `${R}/assets/rasa-showcase-2-BbDQtfYg.mp4`,
-  poster: `${R}/__l5e/assets-v1/c4d2f503-0bb8-480b-9444-046f60f8f3a8/pierplay2-poster.webp`,
+  // served from the site itself (owner, 2026-12-09: the film went missing on a phone); same files as rasaworld.com
+  video: `${B}assets/img/final/hero.mp4`,
+  poster: `${B}assets/img/final/hero-poster.webp`,
 };
 
 /** The three names on the particle world (hero). ll = the point on the globe each line goes to (lon,lat). */
