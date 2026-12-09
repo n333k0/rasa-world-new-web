@@ -1,4 +1,3 @@
-import { Slides } from "./Intro";
 import { SLIDES } from "../data";
 import { NAV, EVENT, HERO, HUD, B } from "../data";
 import { Arrow, ArrowDown, Acc } from "../components/ui";
@@ -72,11 +71,7 @@ export function Hero() {
                 {SLIDES.map((t) => <a key={t.k} href={t.href}>{t.n}</a>)}
               </nav>
             </div>
-          ) : (
-            <div className="tri">
-              <figure className="tri-s tri-sl" style={{ "--i": 0 } as React.CSSProperties}><Slides embedded /></figure>
-            </div>
-          )}
+          ) : null /* /final/ (Chloe, doc "Neeko 5.0"): no photo cards in the intro, the film closes straight into the world */}
         </div>
         <div className="hero-copy">
           <h1 className="hero-t">
