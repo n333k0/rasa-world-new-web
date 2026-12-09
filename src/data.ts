@@ -15,6 +15,16 @@ export const NAV = [
   { n: "/06", label: "News", href: `${B}pages/press.html` },
 ];
 
+// the inner pages, listed under the sections in the phone menu (owner, 2026-12-09: "where could I see the Tabulah sections?")
+export const PAGES = [
+  { label: "Atelier", href: `${B}pages/atelier.html` },
+  { label: "Tabulah", href: `${B}pages/tabulah.html` },
+  { label: "Case studies", href: `${B}pages/case-studies.html` },
+  { label: "About", href: `${B}pages/our-story.html` },
+  { label: "Press", href: `${B}pages/press.html` },
+  { label: "Calendar", href: `${B}pages/event-calendar.html` },
+];
+
 export const EVENT = { name: "Nights of Wonder", where: "Transamerica Pyramid", when: "Dec 10–27", href: "#monuments" };
 
 export const HERO = {
@@ -129,8 +139,8 @@ export const FOOT_COLS = [
   { k: "Who we serve", links: [["Brand leaders", `${B}pages/brand-leaders.html`], ["Agencies & teams", `${B}pages/agency-and-teams.html`]] },
   { k: "About", links: [["Our story", `${B}pages/our-story.html`], ["Our values", `${B}pages/our-values.html`], ["Corporate services", `${B}pages/services.html`]] },
   { k: "Insights", links: [["Case studies", `${B}pages/case-studies.html`], ["Blog", `${B}pages/blog.html`], ["Experiential marketing guide", `${B}pages/blog-ultimate-guide-to-experiential-marketing.html`], ["Press", `${B}pages/press.html`]] },
-  { k: "Event calendar", links: [["Event calendar", `${B}pages/event-calendar.html`], ["Attend our community events ↗", "https://www.rasa.fyi/events"]] },
-  { k: "Get in touch", links: [["Contact", `${B}pages/contact.html`], ["Start your event brief", `${B}pages/start-your-event.html`], ["Instagram ↗", "https://www.instagram.com/rasa.us/"], ["LinkedIn ↗", "https://www.linkedin.com/company/rasa-group-us/"]] },
+  { k: "Event calendar", links: [["Event calendar", `${B}pages/event-calendar.html`], ["Attend our community events", "https://www.rasa.fyi/events"]] },
+  { k: "Get in touch", links: [["Contact", `${B}pages/contact.html`], ["Start your event brief", `${B}pages/start-your-event.html`], ["Instagram", "https://www.instagram.com/rasa.us/"], ["LinkedIn", "https://www.linkedin.com/company/rasa-group-us/"]] },
 ] as { k: string; links: [string, string][] }[];
 
 /** Tabulah, more of the platform (Tristan, 2026-12-09), from rasaworld.com/tabulah: the six features and the results. */

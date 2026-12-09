@@ -110,7 +110,7 @@ export function Footer() {
               <p className="fk">{c.k}</p>
               {c.links.map(([t, h]) => {
                 const ext = h.startsWith("http");
-                return <a key={t} href={h} {...(ext ? { target: "_blank", rel: "noopener" } : {})}>{t}</a>;
+                return <a key={t} href={h} {...(ext ? { target: "_blank", rel: "noopener" } : {})}>{t}{ext && <> <Arrow /></>}</a>;
               })}
             </div>
           ))}

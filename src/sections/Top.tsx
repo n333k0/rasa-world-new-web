@@ -1,5 +1,5 @@
 import { SLIDES } from "../data";
-import { NAV, EVENT, HERO, HUD, B } from "../data";
+import { NAV, PAGES, EVENT, HERO, HUD, B } from "../data";
 import { Arrow, ArrowDown, Acc } from "../components/ui";
 
 /** What's on (a thin line above the header) and the header that detaches into a floating pill (page2.js). */
@@ -9,7 +9,7 @@ export function Header() {
       <div className="ticker" role="region" aria-label="Upcoming events">
         <div className="ticker-in">
           <a href={EVENT.href}>
-            <b>{EVENT.name}</b> · {EVENT.where} · {EVENT.when} <span className="tk-cta">Tickets ↗</span>
+            <b>{EVENT.name}</b> · {EVENT.where} · {EVENT.when} <span className="tk-cta">Tickets <Arrow /></span>
           </a>
         </div>
       </div>
@@ -29,8 +29,11 @@ export function Header() {
             {NAV.map((l, i) => (
               <a key={l.label} style={{ "--i": i } as React.CSSProperties} href={l.href}>{l.label}</a>
             ))}
-            <p style={{ "--i": 6 } as React.CSSProperties} className="m-ev">{EVENT.name} · {EVENT.where} · {EVENT.when}</p>
-            <a style={{ "--i": 7 } as React.CSSProperties} className="pill-cta" href={`${B}pages/start-your-event.html`}>Start your brief <Arrow /></a>
+            <div style={{ "--i": 6 } as React.CSSProperties} className="m-pages" aria-label="Pages">
+              {PAGES.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
+            </div>
+            <a style={{ "--i": 7 } as React.CSSProperties} className="m-ev" href={EVENT.href}>{EVENT.name} · {EVENT.where} · {EVENT.when}</a>
+            <a style={{ "--i": 8 } as React.CSSProperties} className="pill-cta" href={`${B}pages/start-your-event.html`}>Start your brief <Arrow /></a>
           </nav>
         </div>
       </header>
