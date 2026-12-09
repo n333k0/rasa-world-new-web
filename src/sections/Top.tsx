@@ -1,4 +1,4 @@
-import { NAV, EVENT, HERO, HUD } from "../data";
+import { NAV, EVENT, HERO, HUD, B } from "../data";
 import { Arrow, ArrowDown, Acc } from "../components/ui";
 
 /** What's on (a thin line above the header) and the header that detaches into a floating pill (page2.js). */
@@ -20,7 +20,7 @@ export function Header() {
               <a key={l.label} href={l.href}><sup>{l.n}</sup>{l.label}</a>
             ))}
           </nav>
-          <a className="pill-cta d-cta" href="/pages/start-your-event.html">Start your brief <Arrow /></a>
+          <a className="pill-cta d-cta" href={`${B}pages/start-your-event.html`}>Start your brief <Arrow /></a>
           <button className="burger-btn" type="button" aria-expanded="false" aria-controls="m-nav" aria-label="Open menu">
             <span className="burger"><i /><i /></span>
           </button>
@@ -29,7 +29,7 @@ export function Header() {
               <a key={l.label} style={{ "--i": i } as React.CSSProperties} href={l.href}>{l.label}</a>
             ))}
             <p style={{ "--i": 6 } as React.CSSProperties} className="m-ev">{EVENT.name} · {EVENT.where} · {EVENT.when}</p>
-            <a style={{ "--i": 7 } as React.CSSProperties} className="pill-cta" href="/pages/start-your-event.html">Start your brief <Arrow /></a>
+            <a style={{ "--i": 7 } as React.CSSProperties} className="pill-cta" href={`${B}pages/start-your-event.html`}>Start your brief <Arrow /></a>
           </nav>
         </div>
       </header>

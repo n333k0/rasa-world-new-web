@@ -3,12 +3,13 @@ import { Header, Hero } from "./sections/Top";
 import { Slides, Slate, Footprint } from "./sections/Intro";
 import { WhatWeDo, Numbers, Experiences, Tabulah } from "./sections/Middle";
 import { Moments, Atelier, Work, End, Footer } from "./sections/Bottom";
+import { B } from "./data";
 
 // The scroll scenes, the particle field, the hub and the forms are plain scripts in public/assets/js (the inner pages share
 // them). They read the page once it is on screen, so App starts them after the first render, in this order.
-const CLASSIC = ["/assets/vendor/lenis/lenis.min.js", "/assets/js/content.js?r=13"];
-const MODULES = ["/assets/js/page2.js?r=17", "/assets/js/gallery5.js?r=12", "/assets/js/footprint.js?r=2", "/assets/js/particles.js?r=1", "/assets/js/final.js?r=1"];
-const AFTER = ["/assets/js/v2.js?r=3", "/assets/js/forms.js?r=2"];
+const CLASSIC = [B + "assets/vendor/lenis/lenis.min.js", B + "assets/js/content.js?r=13"];
+const MODULES = [B + "assets/js/page2.js?r=17", B + "assets/js/gallery5.js?r=12", B + "assets/js/footprint.js?r=2", B + "assets/js/particles.js?r=1", B + "assets/js/final.js?r=1"];
+const AFTER = [B + "assets/js/v2.js?r=3", B + "assets/js/forms.js?r=2"];
 
 // script tags rather than import(): Vite leaves public files alone this way, in development and in the build
 const loadClassic = (src: string, module = false) =>

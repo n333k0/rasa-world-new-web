@@ -1,6 +1,8 @@
 # RASA World website
 
 The final RASA World site: one page, one link, built with Vite + React (ready for Lovable).
+**Live:** https://n333k0.github.io/rasa-world/final/
+
 Earlier versions (V1, V2, V3) stay online at https://n333k0.github.io/rasa-world/ and are not part of this project.
 
 ## What's where
@@ -36,3 +38,8 @@ npm run dev
 ```
 
 Open http://localhost:8080. Build with `npm run build` (output in `dist/`).
+
+## Publish the live link
+
+`npm run build`, then copy `dist/` to the `final/` folder of n333k0/rasa-world (its GitHub Pages site) and push.
+The build uses relative paths, so it works there and at a domain's root (Lovable) alike.

@@ -1,4 +1,4 @@
-import { CASES, FOOT_COLS } from "../data";
+import { CASES, FOOT_COLS, B } from "../data";
 import { Arrow, Acc, Lockup } from "../components/ui";
 
 /** The bigger picture: a ring of moments that turns with the scroll; each photo opens big (gallery5.js, page2.js). */
@@ -26,8 +26,8 @@ export function Atelier() {
         <h2 id="close-h" className="close-t">Iconic events for the world's <br /><Acc>most memorable brands.</Acc></h2>
         <p className="close-d">RASA designs live brand experiences, from targeted activations to full productions, powered by our own creative playbook, production expertise, and proprietary technology.</p>
         <div className="hero-ctas">
-          <a className="cta" href="/pages/start-your-event.html">Start your event brief <Arrow /></a>
-          <a className="cta-ghost" href="/pages/contact.html">Contact us</a>
+          <a className="cta" href={`${B}pages/start-your-event.html`}>Start your event brief <Arrow /></a>
+          <a className="cta-ghost" href={`${B}pages/contact.html`}>Contact us</a>
         </div>
       </div>
     </section>
@@ -47,7 +47,7 @@ export function Work() {
         <ul className="wc-grid">
           {CASES.map((c) => (
             <li key={c.slug}>
-              <a className="wc" href={`/pages/case-${c.slug}.html`}>
+              <a className="wc" href={`${B}pages/case-${c.slug}.html`}>
                 <span className="wc-ph"><img src={c.img} alt="" loading="lazy" decoding="async" /></span>
                 <span className="wc-b"><span className="wc-k">{c.k}</span><span className="wc-t">{c.t}</span></span>
                 <span className="wc-go"><Arrow /></span>
@@ -55,7 +55,7 @@ export function Work() {
             </li>
           ))}
         </ul>
-        <a className="cta-ghost all" href="/pages/case-studies.html">View all case studies <Arrow /></a>
+        <a className="cta-ghost all" href={`${B}pages/case-studies.html`}>View all case studies <Arrow /></a>
       </div>
     </section>
   );
@@ -98,7 +98,7 @@ export function Footer() {
         </div>
         <div className="foot-base">
           <span>© 2026 Atelier by RASA · Crafted in Los Angeles, connected worldwide</span>
-          <span><a href="/pages/terms.html#privacy">Privacy</a> · <a href="/pages/terms.html">Terms</a></span>
+          <span><a href={`${B}pages/terms.html#privacy`}>Privacy</a> · <a href={`${B}pages/terms.html`}>Terms</a></span>
         </div>
       </div>
     </footer>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { SLIDES, SLATE, FOOTPRINT_LINES, VENUES } from "../data";
+import { SLIDES, SLATE, FOOTPRINT_LINES, VENUES, B } from "../data";
 import { Arrow, Acc } from "../components/ui";
 
 const DUR = 5200; // ms per slide
@@ -142,7 +142,7 @@ export function Footprint() {
         </ul>
         <figure className="fp-map">
           <div className="fp-in">
-            <img className="fp-land" src="/assets/img/world-dots.svg" alt="" width={1000} height={353} loading="lazy" />
+            <img className="fp-land" src={`${B}assets/img/world-dots.svg`} alt="" width={1000} height={353} loading="lazy" />
             <svg className="fp-lines" viewBox="0 0 1000 353" preserveAspectRatio="none" aria-hidden="true">
               {LINES.map(([x1, y1, x2, y2], i) => (
                 <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} style={{ "--i": i } as React.CSSProperties} />

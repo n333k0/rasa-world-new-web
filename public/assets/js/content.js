@@ -46,7 +46,7 @@
     ['Los Angeles, CA', 'Rivian', 'During Frieze Los Angeles', '/assets/case-rivian-CJPJIk3o.webp', 'rivian'],
     ['Six Flags Magic Mountain', 'Aston Martin Galpin', 'A private brand experience', '/assets/astonmartin-3-BaHCbhlY.webp', 'aston-martin'],
   ];
-  const BASE = document.documentElement.classList.contains('inner') ? '' : document.documentElement.classList.contains('final') ? '/pages/' : 'pages/';   // inner pages live in pages/
+  const BASE = document.documentElement.classList.contains('inner') ? '' : document.documentElement.classList.contains('final') ? (document.querySelector('meta[name="rw-base"]')?.content || '/') + 'pages/' : 'pages/';   // inner pages live in pages/
   window.RASA_LOGOS = LOGOS.map(([src, alt]) => ({ src: R + src, alt }));
 
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -72,7 +72,7 @@
   window.RASA_MOMENTS = MOMENTS.map(([src, name]) => ({ src: R + src, name }));
   // final site: the carousel takes the client's new photos (Drive folder, 2026-12-02), served from this site
   if (document.documentElement.classList.contains('final')) {
-    const F = '/assets/img/final/carousel/';
+    const F = (document.querySelector('meta[name="rw-base"]')?.content || '/') + 'assets/img/final/carousel/';
     window.RASA_MOMENTS = [
       ['pier-play-day2-4', 'Pier Play at night'], ['finca-delica-73', 'The white lotus'], ['l1010929', 'Under the RASA neon'],
       ['thrill-city-6662', 'Thrill City'], ['rasa-23-carles', 'Golden hour, Ibiza'], ['dsc07807', 'Chandelier set'],

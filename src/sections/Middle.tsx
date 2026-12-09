@@ -1,4 +1,4 @@
-import { PILLARS, NUMBERS, WORLDS, HUB } from "../data";
+import { PILLARS, NUMBERS, WORLDS, HUB, B } from "../data";
 import { Arrow, Acc } from "../components/ui";
 
 /** Block 4, What RASA does: the one sentence, then the three parts side by side (they rise in turn and tilt: v2.js). */
@@ -101,7 +101,7 @@ export function Tabulah() {
           <p className="eyebrow">Tabulah</p>
           <h2 id="tab-h" className="h2">The technology stack designed<br />for the <Acc>experiential economy.</Acc></h2>
           <p className="tab-d">Tabulah consolidates fragmented workflows into a single intelligent platform, automating production complexities and taking the friction out of live events.</p>
-          <a className="link tab-all" href="/pages/tabulah.html">All Tabulah capabilities <Arrow /></a>
+          <a className="link tab-all" href={`${B}pages/tabulah.html`}>All Tabulah capabilities <Arrow /></a>
         </div>
         <div className="tab-row">
           <div className="hub-col">
@@ -126,7 +126,7 @@ export function Tabulah() {
             <div className="hub-detail" aria-live="polite"><p className="hd-k">01 / 08</p><p className="hd-t">Ticketing &amp; RSVP</p><p className="hd-d">Free RSVP and paid ticketing, set up in minutes for high-end, community-driven events.</p></div>
           </div>
           <figure className="tab-shot">
-            <img src="/assets/img/final/tabulah-hero.webp" alt="Tabulah's event dashboard and its mobile ticketing app" loading="lazy" decoding="async" width={1800} height={1079} />
+            <img src={`${B}assets/img/final/tabulah-hero.webp`} alt="Tabulah's event dashboard and its mobile ticketing app" loading="lazy" decoding="async" width={1800} height={1079} />
             <figcaption>Tabulah: the event dashboard and the guest's ticketing app.</figcaption>
           </figure>
         </div>

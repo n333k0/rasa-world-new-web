@@ -17,7 +17,7 @@ const seg = (t, a, b) => clamp((t - a) / (b - a));
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RW = window.RW || (window.RW = {});
 const root = document.documentElement;
-const BASE = (document.querySelector('meta[name="rw-base"]')?.content) || '/';
+const BASE = new URL('../../', import.meta.url).href;   // the site's root, wherever it is hosted
 
 let cv = $('canvas.pt');
 if (!cv) { cv = document.createElement('canvas'); cv.className = 'pt'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv); }

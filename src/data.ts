@@ -2,7 +2,9 @@
 // Copy follows the client's "Website Copy" doc (tab "Neeko 4.0" and Chloe's comments of 2026-12-02).
 
 const R = "https://rasaworld.com";
-const F = "/assets/img/final";
+/** Where the site lives ("./": works at a domain's root and in a sub-folder, e.g. GitHub Pages). */
+export const B = import.meta.env.BASE_URL;
+const F = `${B}assets/img/final`;
 
 export const NAV = [
   { n: "/01", label: "What we do", href: "#ecosystem" },
@@ -10,7 +12,7 @@ export const NAV = [
   { n: "/03", label: "Technology", href: "#tabulah" },
   { n: "/04", label: "Moments", href: "#moments" },
   { n: "/05", label: "Work", href: "#work" },
-  { n: "/06", label: "News", href: "/pages/press.html" },
+  { n: "/06", label: "News", href: `${B}pages/press.html` },
 ];
 
 export const EVENT = { name: "Nights of Wonder", where: "Transamerica Pyramid", when: "Dec 10–27", href: "#monuments" };
@@ -23,14 +25,14 @@ export const HERO = {
 /** The three names on the particle world (hero). ll = the point on the globe each line goes to (lon,lat). */
 export const HUD = [
   { k: "/01", t: "RASA Creates", d: "Original entertainment built to travel.", href: "#universes", ll: "-118.24,34.05", pos: "a" },
-  { k: "/02", t: "Atelier by RASA", d: "Brand strategy and live production.", href: "/pages/atelier.html", ll: "-0.13,51.51", pos: "b" },
+  { k: "/02", t: "Atelier by RASA", d: "Brand strategy and live production.", href: `${B}pages/atelier.html`, ll: "-0.13,51.51", pos: "b" },
   { k: "/03", t: "Tabulah", d: "The technology behind every RASA experience.", href: "#tabulah", ll: "-46.63,-23.55", pos: "c" },
 ];
 
 /** The intro block: one card, three lines that slide on their own (Atlas Card reference). */
 export const SLIDES = [
   { k: "Launch", n: "RASA Creates", t: "Launch experiences.", d: "Original entertainment built to travel.", img: `${R}/assets/monuments-slide-02-BZnP82WB.jpg`, cap: "Monuments · Palace of Fine Arts, San Francisco", href: "#universes" },
-  { k: "Scale", n: "Atelier by RASA", t: "Scale communities.", d: "Brand strategy and live production.", img: `${F}/carousel/pier-play-day2-4.webp`, cap: "Pier Play · Santa Monica Pier", href: "/pages/atelier.html" },
+  { k: "Scale", n: "Atelier by RASA", t: "Scale communities.", d: "Brand strategy and live production.", img: `${F}/carousel/pier-play-day2-4.webp`, cap: "Pier Play · Santa Monica Pier", href: `${B}pages/atelier.html` },
   { k: "Automate", n: "Tabulah", t: "Automate operations.", d: "The technology behind every RASA experience.", img: `${F}/tabulah-mockup.webp`, cap: "Tabulah · check-in, guest data and the event dashboard", href: "#tabulah", ui: true },
 ];
 
@@ -63,8 +65,8 @@ export const VENUES = [
 
 export const PILLARS = [
   { n: "/01 RASA Creates", t: "Original entertainment built to travel.", d: "We create original festivals and live entertainment brands, with formats built to grow across cities.", go: "See the IPs", href: "#universes", img: `${R}/__l5e/assets-v1/ef782cdc-1af4-4d54-98de-c001bfa7549a/pier-play-crowd.webp` },
-  { n: "/02 Atelier by RASA", t: "Brand strategy and live production.", d: "We design and produce experiences for brands, using the creative expertise, technology and production capabilities behind our own events.", go: "About Atelier", href: "/pages/atelier.html", img: `${R}/assets/stats-google-hd-t8VwnFEH.webp` },
-  { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: "/pages/tabulah.html", img: `${F}/tabulah-hero.webp`, contain: true },
+  { n: "/02 Atelier by RASA", t: "Brand strategy and live production.", d: "We design and produce experiences for brands, using the creative expertise, technology and production capabilities behind our own events.", go: "About Atelier", href: `${B}pages/atelier.html`, img: `${R}/assets/stats-google-hd-t8VwnFEH.webp` },
+  { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah-hero.webp`, contain: true },
 ];
 
 export const NUMBERS = [
@@ -77,9 +79,9 @@ export const NUMBERS = [
 
 export type World = { id?: string; name: string; place: string; d: string; stats: [string, string][]; img?: string; video?: string; poster?: string; href?: string };
 export const WORLDS: World[] = [
-  { name: "Thrill City", place: "Six Flags · Los Angeles", d: "RASA created Thrill City with Six Flags to bring a music festival inside one of the world's most recognizable theme parks.", stats: [["3.7M", "impressions"], ["2", "sell-out events"], ["6.5K", "attendees"]], img: `${R}/assets/gallery-sixflags-BDv-u1_z.webp`, href: "/pages/case-thrill-city.html" },
-  { name: "Pier Play", place: "Los Angeles · San Francisco · San Diego", d: "Pier Play is RASA's signature waterfront music festival, turning piers into open-air playgrounds with immersive art and premium hospitality.", stats: [["6", "consecutive sell-outs"], ["800%", "growth"], ["7.5M+", "social impressions"]], video: `${R}/__l5e/assets-v1/d30b809c-dc7e-4bbb-87d1-004cf2dbb6c9/pierplay-bg.mp4`, poster: `${R}/__l5e/assets-v1/ef782cdc-1af4-4d54-98de-c001bfa7549a/pier-play-crowd.webp`, href: "/pages/case-pier-play.html" },
-  { name: "Portalverse", place: "L.A. Convention Center", d: "An entertainment experience built around the imagination of fan culture. Portalverse brings live music, creative production and cosplay together as L.A. Comic Con's official afterparty.", stats: [["150K", "attendees at Comic Con"], ["2", "years running strong"], ["95%", "want to come back"]], img: `${R}/__l5e/assets-v1/7f38cdac-aa7e-48db-a615-cc562fbb653a/portalverse.webp`, href: "/pages/case-portalverse.html" },
+  { name: "Thrill City", place: "Six Flags · Los Angeles", d: "RASA created Thrill City with Six Flags to bring a music festival inside one of the world's most recognizable theme parks.", stats: [["3.7M", "impressions"], ["2", "sell-out events"], ["6.5K", "attendees"]], img: `${R}/assets/gallery-sixflags-BDv-u1_z.webp`, href: `${B}pages/case-thrill-city.html` },
+  { name: "Pier Play", place: "Los Angeles · San Francisco · San Diego", d: "Pier Play is RASA's signature waterfront music festival, turning piers into open-air playgrounds with immersive art and premium hospitality.", stats: [["6", "consecutive sell-outs"], ["800%", "growth"], ["7.5M+", "social impressions"]], video: `${R}/__l5e/assets-v1/d30b809c-dc7e-4bbb-87d1-004cf2dbb6c9/pierplay-bg.mp4`, poster: `${R}/__l5e/assets-v1/ef782cdc-1af4-4d54-98de-c001bfa7549a/pier-play-crowd.webp`, href: `${B}pages/case-pier-play.html` },
+  { name: "Portalverse", place: "L.A. Convention Center", d: "An entertainment experience built around the imagination of fan culture. Portalverse brings live music, creative production and cosplay together as L.A. Comic Con's official afterparty.", stats: [["150K", "attendees at Comic Con"], ["2", "years running strong"], ["95%", "want to come back"]], img: `${R}/__l5e/assets-v1/7f38cdac-aa7e-48db-a615-cc562fbb653a/portalverse.webp`, href: `${B}pages/case-portalverse.html` },
   { id: "monuments", name: "Monuments", place: "Palace of Fine Arts · Eiffel Tower · Transamerica Pyramid", d: "A global series transforming iconic landmarks into one-night-only, deeply sensory experiences. Bringing live entertainment, immersive production and art into the world's most remarkable spaces.", stats: [["6.7K", "people at the sold-out debut"], ["3+", "landmarks"]], img: `${R}/assets/monuments-slide-02-BZnP82WB.jpg` },
 ];
 
@@ -111,10 +113,10 @@ export const CASES = [
 ];
 
 export const FOOT_COLS = [
-  { k: "What we do", links: [["RASA World home", "#top"], ["Our corporate events: Atelier by RASA", "/pages/atelier.html"], ["Event technology", "/pages/tabulah.html"], ["Our ecosystem & IPs", "#universes"]] },
-  { k: "Who we serve", links: [["Brand leaders", "/pages/brand-leaders.html"], ["Agencies & teams", "/pages/agency-and-teams.html"]] },
-  { k: "About", links: [["Our story", "/pages/our-story.html"], ["Our values", "/pages/our-values.html"], ["Corporate services", "/pages/services.html"]] },
-  { k: "Insights", links: [["Case studies", "/pages/case-studies.html"], ["Blog", "/pages/blog.html"], ["Experiential marketing guide", "/pages/blog-ultimate-guide-to-experiential-marketing.html"], ["Press", "/pages/press.html"]] },
-  { k: "Event calendar", links: [["Event calendar", "/pages/event-calendar.html"], ["Attend our community events ↗", "https://www.rasa.fyi/events"]] },
-  { k: "Get in touch", links: [["Contact", "/pages/contact.html"], ["Start your event brief", "/pages/start-your-event.html"], ["Instagram ↗", "https://www.instagram.com/rasa.us/"], ["LinkedIn ↗", "https://www.linkedin.com/company/rasa-group-us/"]] },
+  { k: "What we do", links: [["RASA World home", "#top"], ["Our corporate events: Atelier by RASA", `${B}pages/atelier.html`], ["Event technology", `${B}pages/tabulah.html`], ["Our ecosystem & IPs", "#universes"]] },
+  { k: "Who we serve", links: [["Brand leaders", `${B}pages/brand-leaders.html`], ["Agencies & teams", `${B}pages/agency-and-teams.html`]] },
+  { k: "About", links: [["Our story", `${B}pages/our-story.html`], ["Our values", `${B}pages/our-values.html`], ["Corporate services", `${B}pages/services.html`]] },
+  { k: "Insights", links: [["Case studies", `${B}pages/case-studies.html`], ["Blog", `${B}pages/blog.html`], ["Experiential marketing guide", `${B}pages/blog-ultimate-guide-to-experiential-marketing.html`], ["Press", `${B}pages/press.html`]] },
+  { k: "Event calendar", links: [["Event calendar", `${B}pages/event-calendar.html`], ["Attend our community events ↗", "https://www.rasa.fyi/events"]] },
+  { k: "Get in touch", links: [["Contact", `${B}pages/contact.html`], ["Start your event brief", `${B}pages/start-your-event.html`], ["Instagram ↗", "https://www.instagram.com/rasa.us/"], ["LinkedIn ↗", "https://www.linkedin.com/company/rasa-group-us/"]] },
 ] as { k: string; links: [string, string][] }[];
