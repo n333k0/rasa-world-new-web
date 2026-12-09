@@ -150,7 +150,7 @@ export function Tabulah() {
         <div className="tab-top">
         <div className="tab-copy">
           <p className="eyebrow">Tabulah</p>
-          <h2 id="tab-h" className="h2">The technology stack designed<br />for the <Acc>experiential economy.</Acc></h2>
+          <h2 id="tab-h" className="h2">The technology stack designed for the <Acc>experiential economy.</Acc></h2>
           <p className="tab-d">Tabulah consolidates fragmented workflows into a single intelligent platform, automating production complexities and taking the friction out of live events.</p>
           <a className="link tab-all" href={`${B}pages/tabulah.html`}>All Tabulah capabilities <Arrow /></a>
         </div>

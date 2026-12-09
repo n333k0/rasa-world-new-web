@@ -67,7 +67,12 @@ export const VENUES = [
   { src: `${F}/venues/cove-beach-2.webp`, t: "Cove Beach", p: "Dubai" },
   { src: `${F}/venues/seaspice.webp`, t: "Seaspice", p: "Miami" },
   { src: `${F}/venues/rasa-075-carles.webp`, t: "Villa sunset", p: "Ibiza" },
-  { src: `${F}/venues/pier-play-day2-2109.webp`, t: "Pier Play", p: "Santa Monica" },
+  { src: `${F}/venues/six-flags-magic-mountain.webp`, t: "Six Flags Magic Mountain", p: "Los Angeles" },
+  { src: `${F}/venues/w-hotel-hollywood.webp`, t: "W Hotel Hollywood", p: "Los Angeles" },
+  { src: `${F}/venues/bob-hope-hall.webp`, t: "Bob Hope Patriotic Hall", p: "Los Angeles" },
+  { src: `${F}/venues/google-campus.webp`, t: "Google Campus", p: "Mountain View" },
+  { src: `${F}/venues/nightingale.webp`, t: "Nightingale", p: "Los Angeles" },
+  { src: `${F}/venues/h-lorenzo.webp`, t: "H. Lorenzo", p: "Los Angeles" },
 ];
 
 export const PILLARS = [

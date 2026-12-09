@@ -158,19 +158,28 @@ export function Footprint() {
         </ul>
       </div>
       <div className="venues" aria-label="Iconic venues RASA has activated">
-        <p className="eyebrow venues-k">Exclusive and iconic venues</p>
-        <div className="vn-row">
-          <ul className="vn-track">
-            {[0, 1].map((k) =>
-              VENUES.map((v) => (
-                <li key={`${k}-${v.t}-${v.p}`} className="vn" aria-hidden={k ? true : undefined}>
-                  <img src={v.src} alt={k ? "" : `${v.t}, ${v.p}`} loading="lazy" decoding="async" />
-                  <span className="vn-c"><b>{v.t}</b>{v.p}</span>
-                </li>
-              ))
-            )}
-          </ul>
+        <div className="vn-head wrap">
+          <p className="eyebrow venues-k">Exclusive and iconic venues</p>
+          <div className="vn-nav">
+            <button type="button" data-vn="-1" aria-label="Previous venues"><svg className="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg></button>
+            <button type="button" data-vn="1" aria-label="Next venues"><svg className="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg></button>
+          </div>
         </div>
+        {/* every venue RASA has activated, over two lines that drift in opposite directions; drag, swipe, scroll or use the arrows */}
+        {[0, 1].map((r) => (
+          <div key={r} className="vn-row" data-vn-row={r} tabIndex={0} aria-label={r ? "Venues, second row" : "Venues, first row"}>
+            <ul className="vn-track">
+              {[0, 1].map((k) =>
+                VENUES.filter((_, i) => i % 2 === r).map((v) => (
+                  <li key={`${k}-${v.t}-${v.p}`} className="vn" aria-hidden={k ? true : undefined}>
+                    <img src={v.src} alt={k ? "" : `${v.t}, ${v.p}`} loading="lazy" decoding="async" draggable={false} />
+                    <span className="vn-c"><b>{v.t}</b>{v.p}</span>
+                  </li>
+                ))
+              )}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );
