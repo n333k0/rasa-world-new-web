@@ -35,6 +35,8 @@ export function Atelier() {
 }
 
 /** Case studies after Atelier, as photo cards (the original rasaworld.com layout). */
+const LIST = import.meta.env.VITE_VARIANT === "v2";
+
 export function Work() {
   return (
     <section className="work work-v2" id="work" aria-labelledby="work-h">
@@ -44,6 +46,22 @@ export function Work() {
           <h2 id="work-h" className="h2">Explore our <Acc>work.</Acc></h2>
           <p className="work-d">Google, Delta, Playboy, ClickUp, Rivian, Aston Martin Galpin, LA Fashion Week, Pier Play at the Santa Monica Pier, Thrill City at Six Flags Magic Mountain, and more.</p>
         </div>
+        {LIST ? (
+          // /final-v2/ (owner, 2026-12-09: "a different way to divide the case studies"): one case per row, an editorial list
+          <ol className="wl">
+            {CASES.map((c, i) => (
+              <li key={c.slug}>
+                <a className="wl-a" href={`${B}pages/case-${c.slug}.html`}>
+                  <span className="wl-n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="wl-ph"><img src={c.img} alt="" loading="lazy" decoding="async" /></span>
+                  <span className="wl-t">{c.t}</span>
+                  <span className="wl-k">{c.k}</span>
+                  <span className="wl-go"><Arrow /></span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : (
         <ul className="wc-grid">
           {CASES.map((c) => (
             <li key={c.slug}>
@@ -55,6 +73,7 @@ export function Work() {
             </li>
           ))}
         </ul>
+        )}
         <a className="cta-ghost all" href={`${B}pages/case-studies.html`}>View all case studies <Arrow /></a>
       </div>
     </section>

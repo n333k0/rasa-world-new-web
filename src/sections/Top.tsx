@@ -68,6 +68,9 @@ export function Hero() {
                   </figcaption>
                 </figure>
               ))}
+              <nav className="tri-nav" aria-label="RASA World">
+                {SLIDES.map((t) => <a key={t.k} href={t.href}>{t.n}</a>)}
+              </nav>
             </div>
           ) : (
             <div className="tri">
