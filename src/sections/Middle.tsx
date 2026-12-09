@@ -1,4 +1,4 @@
-import { PILLARS, NUMBERS, WORLDS, HUB, B } from "../data";
+import { PILLARS, NUMBERS, WORLDS, HUB, TAB_FEATS, TAB_RESULTS, B } from "../data";
 import { Arrow, Acc } from "../components/ui";
 
 /** Block 4, What RASA does: the one sentence, then the three parts side by side (they rise in turn and tilt: v2.js). */
@@ -129,6 +129,29 @@ export function Tabulah() {
             <img src={`${B}assets/img/final/tabulah-hero.webp`} alt="Tabulah's event dashboard and its mobile ticketing app" loading="lazy" decoding="async" width={1800} height={1079} />
             <figcaption>Tabulah: the event dashboard and the guest's ticketing app.</figcaption>
           </figure>
+        </div>
+        {/* Tristan, 2026-12-09: "more content" on Tabulah, from rasaworld.com/tabulah */}
+        <div className="tab-more">
+          <div className="tab-more-head">
+            <p className="eyebrow">Every event, unified into an audience you own</p>
+            <p className="tab-more-d">Built by RASA's own founders and event planners, Tabulah unifies ticketing, guest management, CRM, loyalty and post-event analytics, turning every event into a compounding guest-data asset.</p>
+          </div>
+          <ul className="tab-feats">
+            {TAB_FEATS.map((f, i) => (
+              <li key={f.t} className="tf">
+                <figure className="tf-img"><img src={f.img} alt="" loading="lazy" decoding="async" /></figure>
+                <p className="tf-k">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="tf-t">{f.t}</h3>
+                <p className="tf-d">{f.d}</p>
+              </li>
+            ))}
+          </ul>
+          <ul className="tab-res" aria-label="Tabulah results">
+            {TAB_RESULTS.map((r) => (
+              <li key={r.k}><p className="tr-v"><Acc>{r.v}</Acc></p><p className="tr-k">{r.k}</p><p className="tr-d">{r.d}</p></li>
+            ))}
+          </ul>
+          <p className="tab-excl"><span>Exclusive to RASA clients.</span> We built Tabulah for our own events, and our clients already run on it. <a className="link" href={`${B}pages/start-your-event.html`}>Start your event brief <Arrow /></a></p>
         </div>
       </div>
     </section>

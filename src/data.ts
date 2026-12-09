@@ -19,7 +19,9 @@ export const EVENT = { name: "Nights of Wonder", where: "Transamerica Pyramid", 
 
 export const HERO = {
   // served from the site itself (owner, 2026-12-09: the film went missing on a phone); same files as rasaworld.com
-  video: `${B}assets/img/final/hero-atelier.mp4`,
+  video: `${B}assets/img/final/hero-atelier-hd.mp4`,
+  videoM: `${B}assets/img/final/hero-atelier-m.mp4`,
+  bg: `${B}assets/img/final/hero-atelier-bg.mp4`,
   poster: `${B}assets/img/final/hero-atelier-poster.webp`,
 };
 
@@ -121,3 +123,18 @@ export const FOOT_COLS = [
   { k: "Event calendar", links: [["Event calendar", `${B}pages/event-calendar.html`], ["Attend our community events ↗", "https://www.rasa.fyi/events"]] },
   { k: "Get in touch", links: [["Contact", `${B}pages/contact.html`], ["Start your event brief", `${B}pages/start-your-event.html`], ["Instagram ↗", "https://www.instagram.com/rasa.us/"], ["LinkedIn ↗", "https://www.linkedin.com/company/rasa-group-us/"]] },
 ] as { k: string; links: [string, string][] }[];
+
+/** Tabulah, more of the platform (Tristan, 2026-12-09), from rasaworld.com/tabulah: the six features and the results. */
+export const TAB_FEATS = [
+  { t: "Free RSVP & paid ticketing", d: "Fast event creation for high-end, community-driven events: music, arts and exclusive brand collaborations.", img: `${B}assets/img/final/tabulah/rsvp-ticketing.webp` },
+  { t: "Guest profiles, segmentation & CRM", d: "Guest-list management, AI-enhanced profiles and seamless audience curation.", img: `${B}assets/img/final/tabulah/guest-profiles.webp` },
+  { t: "Automated customer engagement", d: "Segmented outreach based on past behavior, tailoring offers and experiences to each guest.", img: `${B}assets/img/final/tabulah/automated-engagement.webp` },
+  { t: "Guest messaging, email & SMS", d: "Personalized, one-to-one engagement at the moments that matter.", img: `${B}assets/img/final/tabulah/messaging.webp` },
+  { t: "Upsells & memberships", d: "Upgrades, loyalty programs and rewards that bring repeat guests back.", img: `${B}assets/img/final/tabulah/upsells.webp` },
+  { t: "Smart check-in & attendee profiling", d: "Guest insights captured at the door and throughout the event, enriching every profile.", img: `${B}assets/img/final/tabulah/check-in.webp` },
+];
+export const TAB_RESULTS = [
+  { v: "+36%", k: "Sales uplift", d: "Through top-of-funnel optimization, re-engagement and network referrals." },
+  { v: "5x", k: "User growth", d: "Communities grow far faster than with traditional RSVP tools." },
+  { v: "40%", k: "Workflow automation", d: "Marketing, outreach, data and reservations, now automated." },
+];
