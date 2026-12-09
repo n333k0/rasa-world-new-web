@@ -67,8 +67,9 @@ export function Slides({ embedded = false }: { embedded?: boolean }) {
           <div className="sl-copy" aria-live="polite">
             {SLIDES.map((s, i) => (
               <div key={s.k} className={`sl-txt${i === cur ? " on" : ""}`} aria-hidden={i !== cur}>
-                <p className="sl-k"><span>{String(i + 1).padStart(2, "0")}</span>{V2 ? "RASA World" : s.n}</p>
-                <h2 className="sl-t">{V2 ? s.n : s.t}</h2>
+                {/* /final/ (embedded): "RASA Creates" over "Launch experiences." (owner); /final-v2/: the name as the title */}
+                <p className="sl-k"><span>{String(i + 1).padStart(2, "0")}</span>{embedded ? s.n : "RASA World"}</p>
+                <h2 className="sl-t">{embedded ? s.t : s.n}</h2>
                 <p className="sl-d">{s.d}</p>
                 <a className="link sl-go" href={s.href} tabIndex={i === cur ? 0 : -1}>Discover {s.n} <Arrow /></a>
               </div>

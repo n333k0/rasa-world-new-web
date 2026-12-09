@@ -72,7 +72,7 @@ export const PILLARS = [
 export const NUMBERS = [
   { v: 200, s: "+", k: "Events delivered" },
   { v: 12, s: "+", k: "Cities across three regions" },
-  { v: 130, s: "K+", k: "Community members" },
+  { v: 137, s: "K+", k: "Community members" },
   { v: 1, s: "B+", k: "Social reach and impressions" },
   { v: 1, s: "M+", k: "Square feet activated" },
 ];
