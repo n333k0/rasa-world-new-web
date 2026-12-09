@@ -19,7 +19,7 @@ export const EVENT = { name: "Nights of Wonder", where: "Transamerica Pyramid", 
 
 export const HERO = {
   // served from the site itself (owner, 2026-12-09: the film went missing on a phone); same files as rasaworld.com
-  video: `${B}assets/img/final/hero.mp4`,
+  video: `${B}assets/img/final/hero.mp4?v=2`,
   poster: `${B}assets/img/final/hero-poster.webp`,
 };
 
