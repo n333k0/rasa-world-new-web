@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Header, Hero } from "./sections/Top";
 import { Slate, Footprint } from "./sections/Intro";
 import { WhatWeDo, Numbers, Experiences, Tabulah } from "./sections/Middle";
-import { Moments, Atelier, Work, End, Footer } from "./sections/Bottom";
+import { Moments, Atelier, Work, Footer } from "./sections/Bottom";
 import { B } from "./data";
 
 
@@ -51,7 +51,6 @@ export default function App() {
         <Moments />
         <Atelier />
         <Work />
-        <End />
       </main>
       <Footer />
     </>

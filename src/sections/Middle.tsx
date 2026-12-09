@@ -97,11 +97,18 @@ export function Tabulah() {
   return (
     <section className="tabulah" id="tabulah" aria-labelledby="tab-h">
       <div className="wrap tab-grid">
+        <div className="tab-top">
         <div className="tab-copy">
           <p className="eyebrow">Tabulah</p>
           <h2 id="tab-h" className="h2">The technology stack designed<br />for the <Acc>experiential economy.</Acc></h2>
           <p className="tab-d">Tabulah consolidates fragmented workflows into a single intelligent platform, automating production complexities and taking the friction out of live events.</p>
           <a className="link tab-all" href={`${B}pages/tabulah.html`}>All Tabulah capabilities <Arrow /></a>
+        </div>
+        {/* Chloe, 2026-12-09: the dashboard moves up into the empty space beside the title */}
+        <figure className="tab-shot tab-shot1">
+          <img src={`${B}assets/img/final/tabulah/dashboard-app.webp`} alt="Tabulah's event dashboard and its mobile ticketing app" loading="lazy" decoding="async" width={1800} height={1079} />
+          <figcaption>Tabulah: the event dashboard and the guest's ticketing app.</figcaption>
+        </figure>
         </div>
         <div className="tab-row">
           <div className="hub-col">
@@ -125,9 +132,10 @@ export function Tabulah() {
             </div>
             <div className="hub-detail" aria-live="polite"><p className="hd-k">01 / 08</p><p className="hd-t">Ticketing &amp; RSVP</p><p className="hd-d">Free RSVP and paid ticketing, set up in minutes for high-end, community-driven events.</p></div>
           </div>
-          <figure className="tab-shot">
-            <img src={`${B}assets/img/final/tabulah-hero.webp`} alt="Tabulah's event dashboard and its mobile ticketing app" loading="lazy" decoding="async" width={1800} height={1079} />
-            <figcaption>Tabulah: the event dashboard and the guest's ticketing app.</figcaption>
+          {/* Chloe, 2026-12-09: a second product shot under the graphic, so the hub row shows the tech too */}
+          <figure className="tab-shot tab-shot2">
+            <img src={`${B}assets/img/final/tabulah/sales-reporting.webp`} alt="Tabulah's sales reporting, with Ophelia's ticket forecast" loading="lazy" decoding="async" width={1580} height={960} />
+            <figcaption>Live sales reporting, with Ophelia's ticket forecast.</figcaption>
           </figure>
         </div>
         {/* Tristan, 2026-12-09: "more content" on Tabulah, from rasaworld.com/tabulah */}

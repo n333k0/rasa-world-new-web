@@ -41,17 +41,21 @@ export const SLIDES = [
 
 /** Tabula rasa: photos around the line. depth = how fast each drifts with the scroll. */
 export const SLATE = [
-  { src: `${F}/carousel/rasa-09-carles.webp`, alt: "An ivy-covered villa and pool in Ibiza", cls: "s1", depth: 0.12 },
-  { src: `${F}/carousel/finca-delica-73.webp`, alt: "A costumed dancer on an inflatable white lotus", cls: "s2", depth: 0.22 },
-  { src: `${F}/carousel/398a8900.webp`, alt: "A crowd around the DJ under the RASA neon sign", cls: "s3", depth: 0.08 },
-  { src: `${F}/carousel/rasa-23-carles.webp`, alt: "A model in a gold sequin headpiece at sunset", cls: "s4", depth: 0.18 },
-  { src: `${F}/carousel/pier-play-8104.webp`, alt: "The Pier Play crowd under a flowing fabric canopy", cls: "s5", depth: 0.28 },
-];
-
-export const FOOTPRINT_LINES = [
-  "Driving cultural phenomena around the world",
-  "Engaging world-class brand partners",
-  "Activating exclusive and iconic venues",
+  { src: `${F}/carousel/rasa-09-carles.webp`, cls: "s1", depth: 0.12 },
+  { src: `${F}/carousel/main9.webp`, cls: "s2", depth: 0.2 },
+  { src: `${F}/carousel/thrill-city-6662.webp`, cls: "s3", depth: 0.1 },
+  { src: `${F}/carousel/finca-delica-73.webp`, cls: "s4", depth: 0.24 },
+  { src: `${F}/carousel/blondish-eiffel.webp`, cls: "s5", depth: 0.14 },
+  { src: `${F}/carousel/pier-play-andrew-5.webp`, cls: "s6", depth: 0.22 },
+  { src: `${F}/carousel/dsc07807.webp`, cls: "s7", depth: 0.3 },
+  { src: `${F}/carousel/comic-con.webp`, cls: "s8", depth: 0.08 },
+  { src: `${F}/carousel/398a8900.webp`, cls: "s9", depth: 0.08 },
+  { src: `${F}/carousel/rasa-afters-2279.webp`, cls: "s10", depth: 0.26 },
+  { src: `${F}/carousel/google-esf-380.webp`, cls: "s11", depth: 0.16 },
+  { src: `${F}/carousel/finca-delica-60.webp`, cls: "s12", depth: 0.28 },
+  { src: `${F}/carousel/pier-play-8104.webp`, cls: "s13", depth: 0.12 },
+  { src: `${F}/carousel/rasa-23-carles.webp`, cls: "s14", depth: 0.18 },
+  { src: `${F}/carousel/thrill-city-6294.webp`, cls: "s15", depth: 0.34 },
 ];
 
 export const VENUES = [
@@ -69,7 +73,7 @@ export const VENUES = [
 export const PILLARS = [
   { n: "/01 RASA Creates", t: "Original entertainment built to travel.", d: "We create original festivals and live entertainment brands, with formats built to grow across cities.", go: "See the IPs", href: "#universes", img: `${R}/__l5e/assets-v1/ef782cdc-1af4-4d54-98de-c001bfa7549a/pier-play-crowd.webp` },
   { n: "/02 Atelier by RASA", t: "Brand strategy and live production.", d: "We design and produce experiences for brands, using the creative expertise, technology and production capabilities behind our own events.", go: "About Atelier", href: `${B}pages/atelier.html`, img: `${R}/assets/stats-google-hd-t8VwnFEH.webp` },
-  { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah-hero.webp`, contain: true },
+  { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah/phones-passes.webp` },
 ];
 
 export const NUMBERS = [

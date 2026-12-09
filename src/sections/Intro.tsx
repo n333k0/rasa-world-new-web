@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { SLIDES, SLATE, FOOTPRINT_LINES, VENUES, B } from "../data";
+import { SLIDES, SLATE, VENUES, B } from "../data";
 import { Arrow, Acc } from "../components/ui";
 
 const DUR = 5200; // ms per slide
@@ -109,9 +109,8 @@ export function Slate() {
         ))}
       </div>
       <div className="wrap slate-in">
-        <p className="eyebrow">Tabula rasa</p>
         <h2 id="slate-h" className="slate-t">From tabula rasa, <Acc>a clean slate.</Acc></h2>
-        <p className="slate-d">Building a new kind of social entertainment. Values first. Community-driven.</p>
+        <p className="slate-d">Building a new kind of social entertainment.<br />Driving cultural phenomena around the world.<br />Values first. Community-driven.</p>
       </div>
     </section>
   );
@@ -138,11 +137,6 @@ export function Footprint() {
       <div className="wrap">
         <p className="eyebrow">Global footprint</p>
         <h2 id="fp-h" className="h2 fp-t">Scaling entertainment <Acc>worldwide.</Acc></h2>
-        <ul className="fp-points">
-          {FOOTPRINT_LINES.map((t, i) => (
-            <li key={t} style={{ "--i": i } as React.CSSProperties}><span>{String(i + 1).padStart(2, "0")}</span>{t}</li>
-          ))}
-        </ul>
         <figure className="fp-map">
           <div className="fp-in">
             <img className="fp-land" src={`${B}assets/img/world-dots.svg`} alt="" width={1000} height={353} loading="lazy" />
