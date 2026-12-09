@@ -88,7 +88,7 @@ export const VENUES = [
 export const PILLARS = [
   { n: "/01 RASA Creates", t: "Original entertainment built to travel.", d: "We create original festivals and live entertainment brands, with formats built to grow across cities.", go: "See the IPs", href: "#universes", img: `${R}/__l5e/assets-v1/ef782cdc-1af4-4d54-98de-c001bfa7549a/pier-play-crowd.webp` },
   { n: "/02 Atelier by RASA", t: "Brand strategy and live production.", d: "We design and produce experiences for brands, using the creative expertise, technology and production capabilities behind our own events.", go: "About Atelier", href: `${B}pages/atelier.html`, img: `${R}/assets/stats-google-hd-t8VwnFEH.webp` },
-  { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah/phones-passes.webp` },
+  { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah/phones-passes.webp`, contain: true },
 ];
 
 export const NUMBERS = [
@@ -145,12 +145,12 @@ export const FOOT_COLS = [
 
 /** Tabulah, more of the platform (Tristan, 2026-12-09), from rasaworld.com/tabulah: the six features and the results. */
 export const TAB_FEATS = [
-  { t: "Free RSVP & paid ticketing", d: "Fast event creation for high-end, community-driven events: music, arts and exclusive brand collaborations.", img: `${B}assets/img/final/tabulah/rsvp-ticketing.webp` },
-  { t: "Guest profiles, segmentation & CRM", d: "Guest-list management, AI-enhanced profiles and seamless audience curation.", img: `${B}assets/img/final/tabulah/guest-profiles.webp` },
-  { t: "Automated customer engagement", d: "Segmented outreach based on past behavior, tailoring offers and experiences to each guest.", img: `${B}assets/img/final/tabulah/automated-engagement.webp` },
-  { t: "Guest messaging, email & SMS", d: "Personalized, one-to-one engagement at the moments that matter.", img: `${B}assets/img/final/tabulah/messaging.webp` },
-  { t: "Upsells & memberships", d: "Upgrades, loyalty programs and rewards that bring repeat guests back.", img: `${B}assets/img/final/tabulah/upsells.webp` },
-  { t: "Smart check-in & attendee profiling", d: "Guest insights captured at the door and throughout the event, enriching every profile.", img: `${B}assets/img/final/tabulah/check-in.webp` },
+  { t: "Free RSVP & paid ticketing", d: "Fast event creation for high-end, community-driven events: music, arts and exclusive brand collaborations.", img: `${B}assets/img/final/tabulah/rsvp-ticketing.webp`, fx: "rsvp" },
+  { t: "Guest profiles, segmentation & CRM", d: "Guest-list management, AI-enhanced profiles and seamless audience curation.", img: `${B}assets/img/final/tabulah/guest-profiles.webp`, fx: "profiles" },
+  { t: "Automated customer engagement", d: "Segmented outreach based on past behavior, tailoring offers and experiences to each guest.", img: `${B}assets/img/final/tabulah/automated-engagement.webp`, fx: "engage" },
+  { t: "Guest messaging, email & SMS", d: "Personalized, one-to-one engagement at the moments that matter.", img: `${B}assets/img/final/tabulah/messaging.webp`, fx: "message" },
+  { t: "Upsells & memberships", d: "Upgrades, loyalty programs and rewards that bring repeat guests back.", img: `${B}assets/img/final/tabulah/upsells.webp`, fx: "upsell" },
+  { t: "Smart check-in & attendee profiling", d: "Guest insights captured at the door and throughout the event, enriching every profile.", img: `${B}assets/img/final/tabulah/check-in.webp`, fx: "checkin" },
 ];
 export const TAB_RESULTS = [
   { v: "+36%", k: "Sales uplift", d: "Through top-of-funnel optimization, re-engagement and network referrals." },

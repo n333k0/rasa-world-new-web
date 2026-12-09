@@ -199,7 +199,7 @@ export function Tabulah() {
           <ul className="tab-feats">
             {TAB_FEATS.map((f, i) => (
               <li key={f.t} className="tf">
-                <figure className="tf-img"><img src={f.img} alt="" loading="lazy" decoding="async" /></figure>
+                <figure className="tf-img" data-tfx={f.fx} aria-hidden="true" />
                 <p className="tf-k">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="tf-t">{f.t}</h3>
                 <p className="tf-d">{f.d}</p>
