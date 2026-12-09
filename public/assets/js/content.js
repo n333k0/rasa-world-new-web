@@ -46,17 +46,21 @@
     ['Los Angeles, CA', 'Rivian', 'During Frieze Los Angeles', '/assets/case-rivian-CJPJIk3o.webp', 'rivian'],
     ['Six Flags Magic Mountain', 'Aston Martin Galpin', 'A private brand experience', '/assets/astonmartin-3-BaHCbhlY.webp', 'aston-martin'],
   ];
-  const BASE = document.documentElement.classList.contains('inner') ? '' : 'pages/';   // inner pages live in pages/
+  const BASE = document.documentElement.classList.contains('inner') ? '' : document.documentElement.classList.contains('final') ? '/pages/' : 'pages/';   // inner pages live in pages/
   window.RASA_LOGOS = LOGOS.map(([src, alt]) => ({ src: R + src, alt }));
 
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
-  const track = document.querySelector('[data-logos]');
-  if (track) for (let k = 0; k < 2; k++) {                    // two copies so the marquee loops without a seam
-    const set = el('div', 'logos-set'); if (k) set.setAttribute('aria-hidden', 'true');
-    LOGOS.forEach(([src, alt]) => { const i = el('img'); i.src = R + src; i.alt = k ? '' : alt; i.loading = 'eager'; i.decoding = 'async'; if (!k) i.fetchPriority = 'high'; set.append(i); });
-    track.append(set);
-  }
+  // final site (2026-12-09, client: "make the brands two lines"): two tracks share the logos, one moving each way
+  const tracks = [...document.querySelectorAll('[data-logos]')];
+  tracks.forEach((track, t) => {
+    const mine = tracks.length > 1 ? LOGOS.filter((_, i) => i % tracks.length === t) : LOGOS;
+    for (let k = 0; k < 2; k++) {                    // two copies so the marquee loops without a seam
+      const set = el('div', 'logos-set'); if (k) set.setAttribute('aria-hidden', 'true');
+      mine.forEach(([src, alt]) => { const i = el('img'); i.src = R + src; i.alt = k ? '' : alt; i.loading = 'eager'; i.decoding = 'async'; if (!k) i.fetchPriority = 'high'; set.append(i); });
+      track.append(set);
+    }
+  });
 
   // v3 onwards (owner, 2026-11-12: the zoomed photo must be sharp): the photo that fills the screen is RASA's one HD frame
   // (1920 px, Google's Endless Summer Festival); the main stage joins the wall and L.A. Comic Con leaves it (Portalverse
@@ -66,6 +70,19 @@
     MOMENTS.splice(MOMENTS.findIndex(m => m[1] === 'LA Comic Con'), 1, ['/assets/stats-google-hd-t8VwnFEH.webp', 'Endless Summer Festival', 'main']);
   }
   window.RASA_MOMENTS = MOMENTS.map(([src, name]) => ({ src: R + src, name }));
+  // final site: the carousel takes the client's new photos (Drive folder, 2026-12-02), served from this site
+  if (document.documentElement.classList.contains('final')) {
+    const F = '/assets/img/final/carousel/';
+    window.RASA_MOMENTS = [
+      ['pier-play-day2-4', 'Pier Play at night'], ['finca-delica-73', 'The white lotus'], ['l1010929', 'Under the RASA neon'],
+      ['thrill-city-6662', 'Thrill City'], ['rasa-23-carles', 'Golden hour, Ibiza'], ['dsc07807', 'Chandelier set'],
+      ['img-0459', 'Portalverse'], ['finca-delica-62', 'Floating stage'], ['pier-play-andrew-5', 'Lasers over the pier'],
+      ['blondish-eiffel', 'Eiffel Tower'], ['google-esf-380', 'Endless Summer'], ['img-2859', 'Rooftop in red'],
+      ['thrill-city-6294', 'Laser helmet'], ['dsc-234', 'On stage'], ['rasa-afters-2279', 'The pier carousel'],
+      ['finca-delica-60', 'Cherry headpiece'], ['img-1436', 'Delta 80 Years, Miami'], ['398a8900', 'RASA after dark'],
+      ['main9', 'Into the fog'], ['comic-con', 'L.A. Comic Con'],
+    ].map(([f, name]) => ({ src: F + f + '.webp', name }));
+  }
   const grid = document.querySelector('[data-moments]');
   if (grid) MOMENTS.forEach(([src, name, main]) => {
     const f = el('figure', 'mo' + (main ? ' mo-main' : ''));

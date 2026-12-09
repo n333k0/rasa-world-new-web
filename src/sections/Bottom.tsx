@@ -1,0 +1,106 @@
+import { CASES, FOOT_COLS } from "../data";
+import { Arrow, Acc, Lockup } from "../components/ui";
+
+/** The bigger picture: a ring of moments that turns with the scroll; each photo opens big (gallery5.js, page2.js). */
+export function Moments() {
+  return (
+    <section className="gal" id="moments" aria-labelledby="mo-h">
+      <div className="gal-pin">
+        <div className="gal-copy wrap">
+          <p className="eyebrow">The bigger picture</p>
+          <h2 id="mo-h" className="h2">Culture-defining<br /><Acc>live experiences.</Acc></h2>
+          <p className="mo-d">One mission: built to scale joy for people around the world.</p>
+        </div>
+        <div className="gal-stage"><div className="gal-ring" data-gal /></div>
+      </div>
+    </section>
+  );
+}
+
+/** Atelier by RASA (approved copy). A galaxy of particles turns behind it. */
+export function Atelier() {
+  return (
+    <section className="close" id="brief" aria-labelledby="close-h">
+      <div className="wrap close-in">
+        <p className="close-lock"><Lockup /></p>
+        <h2 id="close-h" className="close-t">Iconic events for the world's <br /><Acc>most memorable brands.</Acc></h2>
+        <p className="close-d">RASA designs live brand experiences, from targeted activations to full productions, powered by our own creative playbook, production expertise, and proprietary technology.</p>
+        <div className="hero-ctas">
+          <a className="cta" href="/pages/start-your-event.html">Start your event brief <Arrow /></a>
+          <a className="cta-ghost" href="/pages/contact.html">Contact us</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Case studies after Atelier, as photo cards (the original rasaworld.com layout). */
+export function Work() {
+  return (
+    <section className="work work-v2" id="work" aria-labelledby="work-h">
+      <div className="wrap">
+        <div className="work-head">
+          <p className="eyebrow">Case studies</p>
+          <h2 id="work-h" className="h2">Explore our <Acc>work.</Acc></h2>
+          <p className="work-d">Google, Delta, Playboy, ClickUp, Rivian, Aston Martin Galpin, LA Fashion Week, Pier Play at the Santa Monica Pier, Thrill City at Six Flags Magic Mountain, and more.</p>
+        </div>
+        <ul className="wc-grid">
+          {CASES.map((c) => (
+            <li key={c.slug}>
+              <a className="wc" href={`/pages/case-${c.slug}.html`}>
+                <span className="wc-ph"><img src={c.img} alt="" loading="lazy" decoding="async" /></span>
+                <span className="wc-b"><span className="wc-k">{c.k}</span><span className="wc-t">{c.t}</span></span>
+                <span className="wc-go"><Arrow /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a className="cta-ghost all" href="/pages/case-studies.html">View all case studies <Arrow /></a>
+      </div>
+    </section>
+  );
+}
+
+/** The last line: RASA's brand statement, on a sea of particles that carries on under the footer. */
+export function End() {
+  return (
+    <section className="v2-end" aria-label="Demand more from life">
+      <p className="end-t">Demand more <Acc>from life.</Acc></p>
+    </section>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="foot">
+      <div className="wrap">
+        <div className="foot-top">
+          <div className="foot-brand">
+            <Lockup />
+            <p className="foot-atelier">Powering legendary events at the world's most memorable brands.</p>
+          </div>
+          <form className="news" data-form="newsletter">
+            <label htmlFor="nl">Newsletter</label>
+            <div className="news-row"><input id="nl" name="email" type="email" placeholder="Your email" required /><button type="submit">Opt in</button></div>
+            <p className="news-ok">Thanks. You're on the list.</p>
+          </form>
+        </div>
+        <div className="foot-cols">
+          {FOOT_COLS.map((c) => (
+            <div key={c.k}>
+              <p className="fk">{c.k}</p>
+              {c.links.map(([t, h]) => {
+                const ext = h.startsWith("http");
+                return <a key={t} href={h} {...(ext ? { target: "_blank", rel: "noopener" } : {})}>{t}</a>;
+              })}
+            </div>
+          ))}
+        </div>
+        <div className="foot-base">
+          <span>© 2026 Atelier by RASA · Crafted in Los Angeles, connected worldwide</span>
+          <span><a href="/pages/terms.html#privacy">Privacy</a> · <a href="/pages/terms.html">Terms</a></span>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,180 @@
+import { useEffect, useRef, useState } from "react";
+import { SLIDES, SLATE, FOOTPRINT_LINES, VENUES } from "../data";
+import { Arrow, Acc } from "../components/ui";
+
+const DUR = 5200; // ms per slide
+
+/**
+ * The intro block (owner, 2026-12-09: "the three blocks could be just one block, and the texts moving like a slider, without
+ * forcing you to scroll"). One card; the three lines take turns on their own, with a progress line under each (Atlas Card).
+ * Hover or focus pauses it; click a line to jump to it; swipe on a phone.
+ */
+export function Slides() {
+  const [cur, setCur] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const touch = useRef<number | null>(null);
+  const reduced = typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // only runs while the card is on screen
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !("IntersectionObserver" in window)) { setSeen(true); return; }
+    const ob = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    ob.observe(el);
+    return () => ob.disconnect();
+  }, []);
+  useEffect(() => {
+    if (paused || !seen || reduced) return;
+    const t = window.setTimeout(() => setCur((c) => (c + 1) % SLIDES.length), DUR);
+    return () => window.clearTimeout(t);
+  }, [cur, paused, seen, reduced]);
+
+  const go = (i: number) => setCur((i + SLIDES.length) % SLIDES.length);
+  const running = !paused && seen && !reduced;
+
+  return (
+    <section
+      className="slides"
+      id="intro"
+      ref={ref}
+      aria-roledescription="carousel"
+      aria-label="What RASA does"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onTouchStart={(e) => { touch.current = e.touches[0].clientX; }}
+      onTouchEnd={(e) => {
+        if (touch.current == null) return;
+        const dx = e.changedTouches[0].clientX - touch.current; touch.current = null;
+        if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+      }}
+    >
+      <div className="wrap">
+        <div className="sl-card" style={{ "--dur": `${DUR}ms` } as React.CSSProperties} data-running={running ? "" : undefined}>
+          <div className="sl-media">
+            {SLIDES.map((s, i) => (
+              <figure key={s.k} className={`sl-img${i === cur ? " on" : ""}${s.ui ? " ui" : ""}`} aria-hidden={i !== cur}>
+                <img src={s.img} alt="" decoding="async" loading={i ? "lazy" : "eager"} />
+              </figure>
+            ))}
+            <div className="sl-shade" aria-hidden="true" />
+          </div>
+          <div className="sl-copy" aria-live="polite">
+            {SLIDES.map((s, i) => (
+              <div key={s.k} className={`sl-txt${i === cur ? " on" : ""}`} aria-hidden={i !== cur}>
+                <p className="sl-k"><span>{String(i + 1).padStart(2, "0")}</span>{s.n}</p>
+                <h2 className="sl-t">{s.t}</h2>
+                <p className="sl-d">{s.d}</p>
+                <a className="link sl-go" href={s.href} tabIndex={i === cur ? 0 : -1}>Discover {s.n} <Arrow /></a>
+              </div>
+            ))}
+          </div>
+          <p className="sl-cap" aria-hidden="true">{SLIDES[cur].cap}</p>
+          <div className="sl-nav" role="tablist" aria-label="Choose a line">
+            {SLIDES.map((s, i) => (
+              <button
+                key={s.k}
+                type="button"
+                role="tab"
+                aria-selected={i === cur}
+                className={`sl-tab${i === cur ? " on" : ""}${i < cur ? " done" : ""}`}
+                onClick={() => go(i)}
+              >
+                <span className="sl-tk">{s.k}</span>
+                <span className="sl-bar"><i key={`${cur}-${i}`} /></span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Block 2 (Chloe, 2026-12-02): "From tabula rasa, a clean slate." The photos drift at their own pace (final.js). */
+export function Slate() {
+  return (
+    <section className="slate" aria-labelledby="slate-h">
+      <div className="slate-ph" aria-hidden="true">
+        {SLATE.map((p) => (
+          <figure key={p.cls} className={`sp ${p.cls}`} data-depth={p.depth}>
+            <img src={p.src} alt="" loading="lazy" decoding="async" />
+          </figure>
+        ))}
+      </div>
+      <div className="wrap slate-in">
+        <p className="eyebrow">Tabula rasa</p>
+        <h2 id="slate-h" className="slate-t">From tabula rasa, <Acc>a clean slate.</Acc></h2>
+        <p className="slate-d">Building a new kind of social entertainment. Values first. Community-driven.</p>
+      </div>
+    </section>
+  );
+}
+
+const CITIES: [string, number, number, "l" | "r", number, number][] = [
+  // name, pin left %, pin top %, label side, label left %, label top %
+  ["San Francisco", 15.99, 29.33, "l", 13.39, 16.87], ["Los Angeles", 17.16, 32.26, "l", 12.16, 30.56], ["San Diego", 17.46, 33.31, "l", 14.46, 42.94],
+  ["New York", 29.44, 27.02, "r", 32.44, 18.52], ["Miami", 27.73, 38.78, "r", 31.33, 45.58], ["London", 49.96, 18.52, "l", 46.96, 7.19],
+  ["Paris", 50.65, 20.61, "l", 45.45, 21.18], ["Milan", 52.55, 23.28, "r", 56.95, 19.31], ["Ibiza", 50.4, 28.44, "l", 47.0, 37.51], ["Dubai", 65.35, 39.23, "r", 69.15, 46.6],
+];
+const LINES: [number, number, number, number][] = [
+  [159.9, 103.5, 133.9, 59.5], [171.6, 113.9, 121.6, 107.9], [174.6, 117.6, 144.6, 151.6], [294.4, 95.4, 324.4, 65.4], [277.3, 136.9, 313.3, 160.9],
+  [499.6, 65.4, 469.6, 25.4], [506.5, 72.8, 454.5, 74.8], [525.5, 82.2, 569.5, 68.2], [504.0, 100.4, 470.0, 132.4], [653.5, 138.5, 691.5, 164.5],
+];
+
+/**
+ * Block 3: the global footprint. The world of particles arrives over the map and unrolls onto it (particles.js); the pins,
+ * lines and names sit on top. Under it, the venues RASA has activated, moving slowly (Chloe's photos).
+ */
+export function Footprint() {
+  return (
+    <section className="footprint" id="footprint" aria-labelledby="fp-h">
+      <div className="wrap">
+        <p className="eyebrow">Global footprint</p>
+        <h2 id="fp-h" className="h2 fp-t">Scaling entertainment <Acc>worldwide.</Acc></h2>
+        <ul className="fp-points">
+          {FOOTPRINT_LINES.map((t, i) => (
+            <li key={t} style={{ "--i": i } as React.CSSProperties}><span>{String(i + 1).padStart(2, "0")}</span>{t}</li>
+          ))}
+        </ul>
+        <figure className="fp-map">
+          <div className="fp-in">
+            <img className="fp-land" src="/assets/img/world-dots.svg" alt="" width={1000} height={353} loading="lazy" />
+            <svg className="fp-lines" viewBox="0 0 1000 353" preserveAspectRatio="none" aria-hidden="true">
+              {LINES.map(([x1, y1, x2, y2], i) => (
+                <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} style={{ "--i": i } as React.CSSProperties} />
+              ))}
+            </svg>
+            {CITIES.map(([n, l, t], i) => (
+              <i key={n} className="fp-pin" style={{ left: `${l}%`, top: `${t}%`, "--i": i } as React.CSSProperties} />
+            ))}
+            {CITIES.map(([n, , , side, l, t], i) => (
+              <span key={n} className={`fp-lab ${side}`} style={{ left: `${l}%`, top: `${t}%`, "--i": i } as React.CSSProperties}>{n}</span>
+            ))}
+          </div>
+        </figure>
+        <ul className="fp-list" aria-label="Cities where RASA has delivered">
+          {CITIES.map(([n]) => <li key={n}>{n}</li>)}
+        </ul>
+      </div>
+      <div className="venues" aria-label="Iconic venues RASA has activated">
+        <p className="eyebrow venues-k">Exclusive and iconic venues</p>
+        <div className="vn-row">
+          <ul className="vn-track">
+            {[0, 1].map((k) =>
+              VENUES.map((v) => (
+                <li key={`${k}-${v.t}-${v.p}`} className="vn" aria-hidden={k ? true : undefined}>
+                  <img src={v.src} alt={k ? "" : `${v.t}, ${v.p}`} loading="lazy" decoding="async" />
+                  <span className="vn-c"><b>{v.t}</b>{v.p}</span>
+                </li>
+              ))
+            )}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
