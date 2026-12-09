@@ -48,16 +48,15 @@ export function Header() {
  */
 // /final-v2/ shows the three phases one over the other (site-v3); /final/ shows them as one slider
 const TRI = import.meta.env.VITE_VARIANT === "v2";
-const PHONE = typeof matchMedia !== "undefined" && matchMedia("(max-width: 720px)").matches;
 
 export function Hero() {
   return (
     <section className="hero" aria-label="RASA World">
       <div className="hero-pin">
         <div className="film">
-          {/* Tristan, 2026-12-09: the whole frame, never cropped; a soft blurred copy fills the edges. Phones get a lighter file */}
+          {/* Tristan, 2026-12-09: the whole frame, never cropped; a soft blurred copy fills the edges. Phones fill the screen, so they get the same HD file (owner, 2026-12-09) */}
           <video className="film-bg" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} src={HERO.bg} />
-          <video className="film-v" autoPlay muted loop playsInline preload="auto" poster={HERO.poster} src={PHONE ? HERO.videoM : HERO.video} />
+          <video className="film-v" autoPlay muted loop playsInline preload="auto" poster={HERO.poster} src={HERO.video} />
           <div className="film-shade" aria-hidden="true" />
           {/* the intro rises over the film, then closes with it into the circle that becomes the world (owner, 2026-12-09) */}
           {TRI ? (
