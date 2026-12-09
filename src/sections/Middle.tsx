@@ -10,7 +10,7 @@ export function WhatWeDo() {
         <h2 id="pl-h" className="pl-lede">RASA creates original live experiences and builds the technology to scale them around the world, <span className="pl-soft">bringing software, creative and production together to connect people and build lasting communities.</span></h2>
         <div className="pl-grid">
           {PILLARS.map((p, i) => (
-            <a key={p.n} className={`pl-card${p.contain ? " pl-ui" : ""}`} href={p.href} style={{ "--i": i } as React.CSSProperties}>
+            <a key={p.n} className={`pl-card${("contain" in p && p.contain) ? " pl-ui" : ""}`} href={p.href} style={{ "--i": i } as React.CSSProperties}>
               <span className="pl-ph"><img src={p.img} alt="" loading="lazy" decoding="async" /></span>
               <span className="pl-glare" aria-hidden="true" />
               <span className="pl-copy">
@@ -91,12 +91,62 @@ export function Experiences() {
   );
 }
 
+const C = import.meta.env.VITE_VARIANT === "c";
+const OPH_IN = ["Guest and event signals", "Campaigns and segments", "Predictions"];
+const OPH_OUT = ["1:1 communication", "Concierge and tables", "Human routing"];
+const OPH_CARDS = [
+  { t: "Customer Data Platform", d: "Every guest, check-in and table in one profile.", imgs: [`${B}assets/img/final/tabulah/dashboard-app.webp`] },
+  { t: "Marketing and Sales", d: "Campaigns, text blasts and offers by audience.", imgs: [`${B}assets/img/final/tabulah/sales-reporting.webp`, `${B}assets/img/final/tabulah/ophelia-segments.webp`] },
+  { t: "Consumer Portal", d: "Passes, requests and reservations on the phone.", imgs: [`${B}assets/img/final/tabulah/phones-passes.webp`] },
+];
+const OPH_CHIPS = ["Events", "Ticket sales", "RSVP", "Marketing", "Tables", "VIP", "Guest lists", "Access", "Reporting"];
+
+/** Version C (Tristan's Lovable graphic, 2026-12-09): Ophelia in the middle, signals in, actions out, the three pillars below. */
+function Ophelia() {
+  return (
+    <div className="oph">
+      <div className="oph-head">
+        <p className="eyebrow">Tabulah</p>
+        <h2 id="tab-h" className="h2">One platform behind <Acc>every RASA experience.</Acc></h2>
+        <p className="tab-d">Tabulah connects event, audience and operational context. Ophelia, RASA's AI layer, turns it into action.</p>
+        <a className="link tab-all" href={`${B}pages/tabulah.html`}>All Tabulah capabilities <Arrow /></a>
+      </div>
+      <div className="oph-ai">
+        <p className="eyebrow">Ophelia</p>
+        <p className="oph-t">Intelligence that <Acc>can act.</Acc></p>
+        <p className="oph-s">Sensitive actions require human approval.</p>
+      </div>
+      <div className="oph-hub">
+        <ul className="oph-side oph-in">{OPH_IN.map((t) => <li key={t}>{t}</li>)}</ul>
+        <div className="oph-core" aria-hidden="true"><span className="logo" /></div>
+        <ul className="oph-side oph-out">{OPH_OUT.map((t) => <li key={t}>{t}</li>)}</ul>
+      </div>
+      <svg className="oph-tree" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M600 0 V30 M200 60 V30 H1000 V60 M600 30 V60" />
+      </svg>
+      <ul className="oph-cards">
+        {OPH_CARDS.map((c, i) => (
+          <li key={c.t} className="oph-card">
+            <p className="tf-k">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="oph-ct">{c.t}</h3>
+            <p className="tf-d">{c.d}</p>
+            <figure className={`oph-img n${c.imgs.length}`}>{c.imgs.map((s) => <img key={s} src={s} alt="" loading="lazy" decoding="async" />)}</figure>
+          </li>
+        ))}
+      </ul>
+      <ul className="oph-chips">{OPH_CHIPS.map((t) => <li key={t}>{t}</li>)}</ul>
+    </div>
+  );
+}
+
 /** Tabulah: the hub of what it unifies (cycling, v2.js) beside the real product (dashboard and ticketing app). */
 export function Tabulah() {
   const R = 78;
   return (
     <section className="tabulah" id="tabulah" aria-labelledby="tab-h">
       <div className="wrap tab-grid">
+        {C ? <Ophelia /> : (
+        <>
         <div className="tab-top">
         <div className="tab-copy">
           <p className="eyebrow">Tabulah</p>
@@ -138,6 +188,8 @@ export function Tabulah() {
             <figcaption>Live sales reporting, with Ophelia's ticket forecast.</figcaption>
           </figure>
         </div>
+        </>
+        )}
         {/* Tristan, 2026-12-09: "more content" on Tabulah, from rasaworld.com/tabulah */}
         <div className="tab-more">
           <div className="tab-more-head">
