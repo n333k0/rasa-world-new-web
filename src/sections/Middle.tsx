@@ -109,7 +109,7 @@ function Ophelia() {
         <p className="eyebrow">Tabulah</p>
         <h2 id="tab-h" className="h2">One platform behind <Acc>every RASA experience.</Acc></h2>
         <p className="tab-d">Tabulah connects event, audience and operational context. Ophelia, RASA's AI layer, turns it into action.</p>
-        <a className="link tab-all" href={`${B}pages/tabulah.html`}>All Tabulah capabilities <Arrow /></a>
+        <a className="pill-cta tab-all" href={`${B}pages/tabulah.html`}>All Tabulah capabilities <Arrow /></a>
       </div>
       <div className="oph-ai">
         <p className="eyebrow">Ophelia</p>
@@ -152,7 +152,7 @@ export function Tabulah() {
           <p className="eyebrow">Tabulah</p>
           <h2 id="tab-h" className="h2">The technology stack designed for the <Acc>experiential economy.</Acc></h2>
           <p className="tab-d">Tabulah consolidates fragmented workflows into a single intelligent platform, automating production complexities and taking the friction out of live events.</p>
-          <a className="link tab-all" href={`${B}pages/tabulah.html`}>All Tabulah capabilities <Arrow /></a>
+          <a className="pill-cta tab-all" href={`${B}pages/tabulah.html`}>All Tabulah capabilities <Arrow /></a>
         </div>
         {/* Chloe, 2026-12-09: the dashboard moves up into the empty space beside the title */}
         <figure className="tab-shot tab-shot1">

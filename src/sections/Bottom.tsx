@@ -110,7 +110,8 @@ export function Footer() {
               <p className="fk">{c.k}</p>
               {c.links.map(([t, h]) => {
                 const ext = h.startsWith("http");
-                return <a key={t} href={h} {...(ext ? { target: "_blank", rel: "noopener" } : {})}>{t}{ext && <> <Arrow /></>}</a>;
+                const cut = t.lastIndexOf(" ");   // the arrow stays with its last word (no lone arrow on a new line)
+                return <a key={t} href={h} {...(ext ? { target: "_blank", rel: "noopener" } : {})}>{ext ? <>{t.slice(0, cut + 1)}<span className="nw">{t.slice(cut + 1)} <Arrow /></span></> : t}</a>;
               })}
             </div>
           ))}
