@@ -77,10 +77,19 @@ export function Hero() {
           ) : null /* /final/ (Chloe, doc "Neeko 5.0"): no photo cards in the intro, the film closes straight into the world */}
         </div>
         <div className="hero-copy">
+          {import.meta.env.VITE_VARIANT ? (
           <h1 className="hero-t hero-logo">
-            {/* Chloe (12-11): the RASA logo in place of the headline */}
+            {/* Chloe (12-11): the RASA logo in place of the headline (B and C) */}
             <span className="logo" role="img" aria-label="RASA" />
           </h1>
+          ) : (
+          <h1 className="hero-t">
+            {/* owner (12-11): A keeps the big headline. desktop: two lines; phones: "The engine behind / the future of live / experiences." */}
+            <span className="ln"><span>The engine behind<span className="hd"> the future</span></span></span>{" "}
+            <span className="ln hm" aria-hidden="true"><span>the future of <Acc>live</Acc></span></span>
+            <span className="ln"><span><span className="hd">of </span><Acc><span className="hd">live </span>experiences.</Acc></span></span>
+          </h1>
+          )}
           <p className="hero-sub">Bringing people together through original real-world experiences. Powered by our own software. Built to scale joy around the world.</p>
           <div className="hero-ctas">
             <a className="cta-ghost" href="#welcome" data-glide="4.2">Enter RASA World <ArrowDown /></a>

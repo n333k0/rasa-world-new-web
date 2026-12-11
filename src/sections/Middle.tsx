@@ -118,11 +118,15 @@ function Ophelia() {
       </div>
       <div className="oph-hub">
         <ul className="oph-side oph-in">{OPH_IN.map((t) => <li key={t}>{t}</li>)}</ul>
-        <div className="oph-core" aria-hidden="true"><span className="logo" /></div>
+        <div className="oph-mid" aria-hidden="true"><div className="oph-core"><span className="logo" /></div><i className="oph-trunk" /></div>
         <ul className="oph-side oph-out">{OPH_OUT.map((t) => <li key={t}>{t}</li>)}</ul>
       </div>
       <svg className="oph-tree" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
         <path d="M600 0 V30 M200 60 V30 H1000 V60 M600 30 V60" />
+        {/* owner (12-11): a beam of light runs from Ophelia down into each vertical */}
+        <path className="oph-beam" pathLength="100" d="M600 0 V30 H200 V60" />
+        <path className="oph-beam" pathLength="100" d="M600 0 V60" />
+        <path className="oph-beam" pathLength="100" d="M600 0 V30 H1000 V60" />
       </svg>
       <ul className="oph-cards">
         {OPH_CARDS.map((c, i) => (
