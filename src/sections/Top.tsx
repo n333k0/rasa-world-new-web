@@ -1,5 +1,5 @@
 import { SLIDES } from "../data";
-import { NAV, PAGES, EVENT, HERO, HUD, B } from "../data";
+import { PAGES, EVENT, HERO, HUD, B } from "../data";
 import { Arrow, ArrowDown, Acc } from "../components/ui";
 
 /** What's on (a thin line above the header) and the header that detaches into a floating pill (page2.js). */
@@ -17,23 +17,21 @@ export function Header() {
         <div className="nbar">
           <a className="brand" href="#top" aria-label="RASA, back to the top"><span className="logo" aria-hidden="true" /></a>
           <nav className="d-nav" aria-label="Sections">
-            {NAV.map((l) => (
-              <a key={l.label} href={l.href}><sup>{l.n}</sup>{l.label}</a>
+            {/* Chloe (12-11): the same menu on every page */}
+            {PAGES.map((l, i) => (
+              <a key={l.label} href={l.href}><sup>/{String(i + 1).padStart(2, "0")}</sup>{l.label}</a>
             ))}
           </nav>
-          <a className="pill-cta d-cta" href={`${B}pages/start-your-event.html`}>Start your brief <Arrow /></a>
+          <a className="pill-cta d-cta" href={`${B}pages/start-your-event.html`}>Work with us <Arrow /></a>
           <button className="burger-btn" type="button" aria-expanded="false" aria-controls="m-nav" aria-label="Open menu">
             <span className="burger"><i /><i /></span>
           </button>
           <nav className="m-nav" id="m-nav" aria-label="Menu">
-            {NAV.map((l, i) => (
+            {PAGES.map((l, i) => (
               <a key={l.label} style={{ "--i": i } as React.CSSProperties} href={l.href}>{l.label}</a>
             ))}
-            <div style={{ "--i": 6 } as React.CSSProperties} className="m-pages" aria-label="Pages">
-              {PAGES.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
-            </div>
             <a style={{ "--i": 7 } as React.CSSProperties} className="m-ev" href={EVENT.href}>{EVENT.name} · {EVENT.where} · {EVENT.when}</a>
-            <a style={{ "--i": 8 } as React.CSSProperties} className="pill-cta" href={`${B}pages/start-your-event.html`}>Start your brief <Arrow /></a>
+            <a style={{ "--i": 8 } as React.CSSProperties} className="pill-cta" href={`${B}pages/start-your-event.html`}>Work with us <Arrow /></a>
           </nav>
         </div>
       </header>
@@ -79,11 +77,9 @@ export function Hero() {
           ) : null /* /final/ (Chloe, doc "Neeko 5.0"): no photo cards in the intro, the film closes straight into the world */}
         </div>
         <div className="hero-copy">
-          <h1 className="hero-t">
-            {/* desktop: two lines; phones: "The engine behind / the future of live / experiences." */}
-            <span className="ln"><span>The engine behind<span className="hd"> the future</span></span></span>{" "}
-            <span className="ln hm" aria-hidden="true"><span>the future of <Acc>live</Acc></span></span>
-            <span className="ln"><span><span className="hd">of </span><Acc><span className="hd">live </span>experiences.</Acc></span></span>
+          <h1 className="hero-t hero-logo">
+            {/* Chloe (12-11): the RASA logo in place of the headline */}
+            <span className="logo" role="img" aria-label="RASA" />
           </h1>
           <p className="hero-sub">Bringing people together through original real-world experiences. Powered by our own software. Built to scale joy around the world.</p>
           <div className="hero-ctas">
