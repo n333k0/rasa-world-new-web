@@ -1,7 +1,8 @@
 // The page's content, kept in one place so copy changes don't need to touch the layout.
 // Copy follows the client's "Website Copy" doc (tab "Neeko 4.0" and Chloe's comments of 2026-12-02).
 
-const R = "https://rasaworld.com";
+// every image is the site's own copy (12-15): rasaworld.com will point at this site, so nothing may load from it
+const R = `${import.meta.env.BASE_URL}assets/img/rw`;
 /** Where the site lives ("./": works at a domain's root and in a sub-folder, e.g. GitHub Pages). */
 export const B = import.meta.env.BASE_URL;
 const F = `${B}assets/img/final`;
@@ -44,7 +45,7 @@ export const HUD = [
 
 /** The intro block: one card, three lines that slide on their own (Atlas Card reference). */
 export const SLIDES = [
-  { k: "Launch", n: "RASA Creates", t: "Launch experiences.", d: "Original entertainment built to travel.", img: `${R}/assets/monuments-slide-02-BZnP82WB.jpg`, cap: "Monuments · Palace of Fine Arts, San Francisco", href: "#universes" },
+  { k: "Launch", n: "RASA Creates", t: "Launch experiences.", d: "Original entertainment built to travel.", img: `${R}/monuments-slide-02-BZnP82WB.jpg`, cap: "Monuments · Palace of Fine Arts, San Francisco", href: "#universes" },
   { k: "Scale", n: "Atelier by RASA", t: "Scale communities.", d: "Brand strategy and live production.", img: `${F}/carousel/pier-play-day2-4.webp`, cap: "Pier Play · Santa Monica Pier", href: `${B}pages/atelier.html` },
   { k: "Automate", n: "Tabulah", t: "Automate operations.", d: "The technology behind every RASA experience.", img: `${F}/tabulah-mockup.webp`, cap: "Tabulah · check-in, guest data and the event dashboard", href: "#tabulah", ui: true },
 ];
@@ -86,8 +87,8 @@ export const VENUES = [
 ];
 
 export const PILLARS = [
-  { n: "/01 RASA Creates", t: "Original entertainment built to travel.", d: "We create original festivals and live entertainment brands, with formats built to grow across cities.", go: "See the IPs", href: "#universes", img: `${R}/__l5e/assets-v1/ef782cdc-1af4-4d54-98de-c001bfa7549a/pier-play-crowd.webp` },
-  { n: "/02 Atelier by RASA", t: "Brand strategy and live production.", d: "We design and produce experiences for brands, using the creative expertise, technology and production capabilities behind our own events.", go: "About Atelier", href: `${B}pages/atelier.html`, img: `${R}/assets/stats-google-hd-t8VwnFEH.webp` },
+  { n: "/01 RASA Creates", t: "Original entertainment built to travel.", d: "We create original festivals and live entertainment brands, with formats built to grow across cities.", go: "See the IPs", href: "#universes", img: `${R}/pier-play-crowd.webp` },
+  { n: "/02 Atelier by RASA", t: "Brand strategy and live production.", d: "We design and produce experiences for brands, using the creative expertise, technology and production capabilities behind our own events.", go: "About Atelier", href: `${B}pages/atelier.html`, img: `${R}/stats-google-hd-t8VwnFEH.webp` },
   { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah/phones-passes.webp`, contain: true, fx: "passes" },
 ];
 
@@ -101,10 +102,10 @@ export const NUMBERS = [
 
 export type World = { id?: string; name: string; place: string; d: string; stats: [string, string][]; img?: string; video?: string; poster?: string; href?: string };
 export const WORLDS: World[] = [
-  { name: "Thrill City", place: "Six Flags · Los Angeles", d: "RASA created Thrill City with Six Flags to bring a music festival inside one of the world's most recognizable theme parks.", stats: [["3.7M", "impressions"], ["2", "sell-out events"], ["6.5K", "attendees"]], img: `${R}/assets/gallery-sixflags-BDv-u1_z.webp`, href: `${B}pages/case-thrill-city.html` },
-  { name: "Pier Play", place: "Los Angeles · San Francisco · San Diego", d: "Pier Play is RASA's signature waterfront music festival, turning piers into open-air playgrounds with immersive art and premium hospitality.", stats: [["6", "consecutive sell-outs"], ["800%", "growth"], ["7.5M+", "social impressions"]], video: `${R}/__l5e/assets-v1/d30b809c-dc7e-4bbb-87d1-004cf2dbb6c9/pierplay-bg.mp4`, poster: `${R}/__l5e/assets-v1/ef782cdc-1af4-4d54-98de-c001bfa7549a/pier-play-crowd.webp`, href: `${B}pages/case-pier-play.html` },
-  { name: "Portalverse", place: "L.A. Convention Center", d: "An entertainment experience built around the imagination of fan culture. Portalverse brings live music, creative production and cosplay together as L.A. Comic Con's official afterparty.", stats: [["150K", "attendees at Comic Con"], ["2", "years running strong"], ["95%", "want to come back"]], img: `${R}/__l5e/assets-v1/7f38cdac-aa7e-48db-a615-cc562fbb653a/portalverse.webp`, href: `${B}pages/case-portalverse.html` },
-  { id: "monuments", name: "Monuments", place: "Palace of Fine Arts · Eiffel Tower · Transamerica Pyramid", d: "A global series transforming iconic landmarks into one-night-only, deeply sensory experiences. Bringing live entertainment, immersive production and art into the world's most remarkable spaces.", stats: [["6.7K", "people at the sold-out debut"], ["3+", "landmarks"]], img: `${R}/assets/monuments-slide-02-BZnP82WB.jpg` },
+  { name: "Thrill City", place: "Six Flags · Los Angeles", d: "RASA created Thrill City with Six Flags to bring a music festival inside one of the world's most recognizable theme parks.", stats: [["3.7M", "impressions"], ["2", "sell-out events"], ["6.5K", "attendees"]], img: `${R}/gallery-sixflags-BDv-u1_z.webp`, href: `${B}pages/case-thrill-city.html` },
+  { name: "Pier Play", place: "Los Angeles · San Francisco · San Diego", d: "Pier Play is RASA's signature waterfront music festival, turning piers into open-air playgrounds with immersive art and premium hospitality.", stats: [["6", "consecutive sell-outs"], ["800%", "growth"], ["7.5M+", "social impressions"]], video: `${R}/pierplay-bg.mp4`, poster: `${R}/pier-play-crowd.webp`, href: `${B}pages/case-pier-play.html` },
+  { name: "Portalverse", place: "L.A. Convention Center", d: "An entertainment experience built around the imagination of fan culture. Portalverse brings live music, creative production and cosplay together as L.A. Comic Con's official afterparty.", stats: [["150K", "attendees at Comic Con"], ["2", "years running strong"], ["95%", "want to come back"]], img: `${R}/portalverse.webp`, href: `${B}pages/case-portalverse.html` },
+  { id: "monuments", name: "Monuments", place: "Palace of Fine Arts · Eiffel Tower · Transamerica Pyramid", d: "A global series transforming iconic landmarks into one-night-only, deeply sensory experiences. Bringing live entertainment, immersive production and art into the world's most remarkable spaces.", stats: [["6.7K", "people at the sold-out debut"], ["3+", "landmarks"]], img: `${R}/monuments-slide-02-BZnP82WB.jpg` },
 ];
 
 /** Tabulah's hub: the tools it brings together (the descriptions cycle in v2.js). */
@@ -120,18 +121,18 @@ export const HUB = [
 ];
 
 export const CASES = [
-  { slug: "hawkefest-2026", k: "Santa Monica Pier, CA", t: "Hawkefest 2026: a Renaissance takeover of the Santa Monica Pier", img: `${R}/__l5e/assets-v1/eb0d7f7a-d5ab-4af2-aa88-7bb977730846/hawkefest-card.webp` },
-  { slug: "hlorenzo-mowalola-miss-sixty", k: "H. Lorenzo, Los Angeles", t: "H. Lorenzo: Mowalola × Miss Sixty launch", img: `${R}/__l5e/assets-v1/bcb95da5-9a0b-455c-b3c2-0acde9cf8035/hlorenzo-mowalola-cover.webp` },
-  { slug: "google-visitor-experience", k: "Mountain View", t: "Google Visitor Experience: Endless Summer Festival", img: `${R}/assets/case-google--RZdNVEq.webp` },
-  { slug: "portalverse", k: "Los Angeles", t: "Portalverse: L.A. Comic Con's official closing", img: `${R}/assets/case-portalverse-Bd66J1Ry.webp` },
-  { slug: "delta", k: "Miami", t: "Delta: celebrating 80 years of service in Miami", img: `${R}/__l5e/assets-v1/b7ca131a-774d-4bf6-88e0-feae76b0970a/delta-hero-collage.webp` },
-  { slug: "honey-birdette", k: "Los Angeles", t: "Honey Birdette × Playboy's 'Club Honey'", img: `${R}/assets/case-honeybirdette-Cv8kaL8w.webp` },
-  { slug: "rivian", k: "Los Angeles, CA", t: "Rivian during Frieze Los Angeles", img: `${R}/assets/case-rivian-CJPJIk3o.webp` },
-  { slug: "aston-martin", k: "Six Flags Magic Mountain", t: "Aston Martin Galpin", img: `${R}/assets/astonmartin-3-BaHCbhlY.webp` },
-  { slug: "pier-play", k: "Santa Monica Pier", t: "Pier Play at the Santa Monica Pier", img: `${R}/assets/case-pierplay-BB06VCA4.webp` },
-  { slug: "thrill-city", k: "Six Flags Magic Mountain", t: "Thrill City at Six Flags Magic Mountain", img: `${R}/assets/case-sixflags-DLY0lQ8i.webp` },
-  { slug: "lafw", k: "W Hotel Hollywood", t: "LA Fashion Week 2025: the official afterparty", img: `${R}/assets/case-lafw-C8hyXqqN.webp` },
-  { slug: "clickup", k: "Nightingale, Los Angeles", t: "ClickUp at the LA Tech Week closing party", img: `${R}/assets/clickup-3-BnDIYDXu.webp` },
+  { slug: "hawkefest-2026", k: "Santa Monica Pier, CA", t: "Hawkefest 2026: a Renaissance takeover of the Santa Monica Pier", img: `${R}/hawkefest-card.webp` },
+  { slug: "hlorenzo-mowalola-miss-sixty", k: "H. Lorenzo, Los Angeles", t: "H. Lorenzo: Mowalola × Miss Sixty launch", img: `${R}/hlorenzo-mowalola-cover.webp` },
+  { slug: "google-visitor-experience", k: "Mountain View", t: "Google Visitor Experience: Endless Summer Festival", img: `${R}/case-google--RZdNVEq.webp` },
+  { slug: "portalverse", k: "Los Angeles", t: "Portalverse: L.A. Comic Con's official closing", img: `${R}/case-portalverse-Bd66J1Ry.webp` },
+  { slug: "delta", k: "Miami", t: "Delta: celebrating 80 years of service in Miami", img: `${R}/delta-hero-collage.webp` },
+  { slug: "honey-birdette", k: "Los Angeles", t: "Honey Birdette × Playboy's 'Club Honey'", img: `${R}/case-honeybirdette-Cv8kaL8w.webp` },
+  { slug: "rivian", k: "Los Angeles, CA", t: "Rivian during Frieze Los Angeles", img: `${R}/case-rivian-CJPJIk3o.webp` },
+  { slug: "aston-martin", k: "Six Flags Magic Mountain", t: "Aston Martin Galpin", img: `${R}/astonmartin-3-BaHCbhlY.webp` },
+  { slug: "pier-play", k: "Santa Monica Pier", t: "Pier Play at the Santa Monica Pier", img: `${R}/case-pierplay-BB06VCA4.webp` },
+  { slug: "thrill-city", k: "Six Flags Magic Mountain", t: "Thrill City at Six Flags Magic Mountain", img: `${R}/case-sixflags-DLY0lQ8i.webp` },
+  { slug: "lafw", k: "W Hotel Hollywood", t: "LA Fashion Week 2025: the official afterparty", img: `${R}/case-lafw-C8hyXqqN.webp` },
+  { slug: "clickup", k: "Nightingale, Los Angeles", t: "ClickUp at the LA Tech Week closing party", img: `${R}/clickup-3-BnDIYDXu.webp` },
 ];
 
 export const FOOT_COLS = [

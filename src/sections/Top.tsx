@@ -56,6 +56,8 @@ export function Hero() {
           <video className="film-bg" autoPlay muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} src={HERO.bg} />
           <video className="film-v" autoPlay muted loop playsInline preload="auto" poster={HERO.poster} src={HERO.video} />
           <div className="film-shade" aria-hidden="true" />
+          {/* owner (12-15): a subtle film grain over the video (one small tile, moved on the compositor only) */}
+          <div className="film-grain" aria-hidden="true" />
           {/* the intro rises over the film, then closes with it into the circle that becomes the world (owner, 2026-12-09) */}
           {TRI ? (
             <div className="tri" aria-label="RASA Creates, Atelier by RASA, Tabulah">
