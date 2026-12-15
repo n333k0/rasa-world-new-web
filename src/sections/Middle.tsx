@@ -7,7 +7,7 @@ export function WhatWeDo() {
     <section className="pillars pillars-v3" id="ecosystem" aria-labelledby="pl-h">
       <div className="wrap">
         <p className="eyebrow">What we do</p>
-        <h2 id="pl-h" className="pl-lede">RASA creates original live experiences and builds the technology to scale them around the world, <span className="pl-soft">bringing software, creative and production together to connect people and build lasting communities.</span></h2>
+        <h2 id="pl-h" className="pl-lede">RASA creates original live experiences and builds the technology to scale them around the world. <span className="pl-soft">Bringing software, creative and production together to connect people and build lasting communities.</span></h2>
         <div className="pl-grid">
           {PILLARS.map((p, i) => (
             <a key={p.n} className={`pl-card${("contain" in p && p.contain) ? " pl-ui" : ""}`} href={p.href} style={{ "--i": i } as React.CSSProperties}>
@@ -195,6 +195,8 @@ export function Tabulah() {
         </>
         )}
         {/* Chloe (12-11): the six capabilities and the metrics live on the Tabulah page only; the landing stays short */}
+        {/* Tristan (12-15): the Product integration carousel from the Lovable site, in A, B and C (built by showcase.js) */}
+        <div className="pi" data-pi data-base={B} aria-label="Product integration" />
       </div>
     </section>
   );

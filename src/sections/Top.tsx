@@ -83,11 +83,11 @@ export function Hero() {
             <span className="logo" role="img" aria-label="RASA" />
           </h1>
           ) : (
-          <h1 className="hero-t">
-            {/* owner (12-11): A keeps the big headline. desktop: two lines; phones: "The engine behind / the future of live / experiences." */}
-            <span className="ln"><span>The engine behind<span className="hd"> the future</span></span></span>{" "}
-            <span className="ln hm" aria-hidden="true"><span>the future of <Acc>live</Acc></span></span>
-            <span className="ln"><span><span className="hd">of </span><Acc><span className="hd">live </span>experiences.</Acc></span></span>
+          <h1 className="hero-t" aria-label="The platform for scaling live experiences.">
+            {/* Neeko 6.0 (12-15): "The platform for scaling live experiences." desktop: two lines; phones re-balance */}
+            <span className="ln"><span>The platform for{" "}</span></span>
+            <span className="ln"><span>scaling <Acc>live<span className="hd"> experiences.</span></Acc></span></span>
+            <span className="ln hm" aria-hidden="true"><span><Acc>experiences.</Acc></span></span>
           </h1>
           )}
           <p className="hero-sub">Bringing people together through original real-world experiences. Powered by our own software. Built to scale joy around the world.</p>
@@ -103,7 +103,8 @@ export function Hero() {
         <div className="hero-after" aria-hidden="true">
           <p className="eyebrow">Welcome to</p>
           <p className="after-t">RASA World</p>
-          <p className="after-d">Where technology and entertainment collide.{" "}<br />The platform for scaling live experiences.</p>
+          {/* Neeko 6.0: A's headline now carries "The platform for scaling live experiences.", so it is cut here (B and C keep it) */}
+          <p className="after-d">Where technology and entertainment collide.{import.meta.env.VITE_VARIANT ? <>{" "}<br />The platform for scaling live experiences.</> : null}</p>
         </div>
         <nav className="hud" aria-label="The three parts of RASA World">
           {HUD.map((h) => (
