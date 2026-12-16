@@ -67,7 +67,7 @@ export function Experiences() {
               className="world"
               id={w.id}
               data-w={i}
-              style={w.img ? ({ "--img": `url('${w.img}')` } as React.CSSProperties) : undefined}
+              style={w.img ? ({ "--img": `url('${new URL(w.img, document.baseURI).href}')` } as React.CSSProperties) : undefined}
             >
               <div className="world-bg">
                 {w.video && <video muted loop playsInline preload="none" data-src={w.video} poster={w.poster} />}
