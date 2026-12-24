@@ -97,7 +97,7 @@ export function Slides({ embedded = false }: { embedded?: boolean }) {
   );
 }
 
-/** Block 2 (Chloe, 2026-12-02): "From tabula rasa, a clean slate." The photos drift at their own pace (final.js). */
+/** Block 2: "Building a new kind of social entertainment." (client round 12-24). The photos drift at their own pace (final.js). */
 export function Slate() {
   return (
     <section className="slate" aria-labelledby="slate-h">
@@ -109,8 +109,9 @@ export function Slate() {
         ))}
       </div>
       <div className="wrap slate-in">
-        <h2 id="slate-h" className="slate-t">From tabula rasa, <Acc>a clean slate.</Acc></h2>
-        <p className="slate-d">Building a new kind of social entertainment.<br />Driving cultural phenomena around the world.<br />Values first. Community-driven.</p>
+        {/* client round (12-24): "Building a new kind of social entertainment." is the statement; "From tabula rasa, a clean slate.",
+            "Driving cultural phenomena around the world." and "Values first. Community-driven." are cut */}
+        <h2 id="slate-h" className="slate-t">Building a new kind of <br /><Acc>social entertainment.</Acc></h2>
       </div>
     </section>
   );
@@ -121,10 +122,18 @@ const CITIES: [string, number, number, "l" | "r", number, number][] = [
   ["San Francisco", 15.99, 29.33, "l", 13.39, 16.87], ["Los Angeles", 17.16, 32.26, "l", 12.16, 30.56], ["San Diego", 17.46, 33.31, "l", 14.46, 42.94],
   ["New York", 29.44, 27.02, "r", 32.44, 18.52], ["Miami", 27.73, 38.78, "r", 31.33, 45.58], ["London", 49.96, 18.52, "l", 46.96, 7.19],
   ["Paris", 50.65, 20.61, "l", 45.45, 21.18], ["Milan", 52.55, 23.28, "r", 56.95, 19.31], ["Ibiza", 50.4, 28.44, "l", 47.0, 37.51], ["Dubai", 65.35, 39.23, "r", 69.15, 46.6],
+  // client round (12-24): add Bali (same projection as the rest: left = 50 + lon x 0.2778, top = 29.33 - (lat - 37.77) x 0.7876)
+  ["Bali", 82.0, 65.69, "r", 85.5, 72.5],
 ];
+// client round (12-24): the venue names on the map, under their city
+const VENUE_ON: Record<string, string[]> = {
+  "San Francisco": ["Transamerica Pyramid Center"],
+  "Los Angeles": ["Santa Monica Pier", "Six Flags Magic Mountain"],
+  "Dubai": ["Cove Beach"],
+};
 const LINES: [number, number, number, number][] = [
   [159.9, 103.5, 133.9, 59.5], [171.6, 113.9, 121.6, 107.9], [174.6, 117.6, 144.6, 151.6], [294.4, 95.4, 324.4, 65.4], [277.3, 136.9, 313.3, 160.9],
-  [499.6, 65.4, 469.6, 25.4], [506.5, 72.8, 454.5, 74.8], [525.5, 82.2, 569.5, 68.2], [504.0, 100.4, 470.0, 132.4], [653.5, 138.5, 691.5, 164.5],
+  [499.6, 65.4, 469.6, 25.4], [506.5, 72.8, 454.5, 74.8], [525.5, 82.2, 569.5, 68.2], [504.0, 100.4, 470.0, 132.4], [653.5, 138.5, 691.5, 164.5], [820.0, 231.9, 855.0, 255.9],
 ];
 
 /**
@@ -136,7 +145,7 @@ export function Footprint() {
     <section className="footprint" id="footprint" aria-labelledby="fp-h">
       <div className="wrap">
         <p className="eyebrow">Global footprint</p>
-        <h2 id="fp-h" className="h2 fp-t">Scaling entertainment <Acc>worldwide.</Acc></h2>
+        <h2 id="fp-h" className="h2 fp-t">Scaling connections <Acc>worldwide.</Acc></h2>
         <figure className="fp-map">
           <div className="fp-in">
             <img className="fp-land" src={`${B}assets/img/world-dots.svg`} alt="" width={1000} height={353} loading="lazy" />
@@ -149,7 +158,9 @@ export function Footprint() {
               <i key={n} className="fp-pin" style={{ left: `${l}%`, top: `${t}%`, "--i": i } as React.CSSProperties} />
             ))}
             {CITIES.map(([n, , , side, l, t], i) => (
-              <span key={n} className={`fp-lab ${side}`} style={{ left: `${l}%`, top: `${t}%`, "--i": i } as React.CSSProperties}>{n}</span>
+              <span key={n} className={`fp-lab ${side}`} style={{ left: `${l}%`, top: `${t}%`, "--i": i } as React.CSSProperties}>
+                <b>{n}</b>{(VENUE_ON[n] || []).map((v) => <small key={v}>{v}</small>)}
+              </span>
             ))}
           </div>
         </figure>

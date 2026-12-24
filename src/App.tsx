@@ -8,7 +8,7 @@ import { B } from "./data";
 
 // The scroll scenes, the particle field, the hub and the forms are plain scripts in public/assets/js (the inner pages share
 // them). They read the page once it is on screen, so App starts them after the first render, in this order.
-const CLASSIC = [B + "assets/vendor/lenis/lenis.min.js", B + "assets/js/content.js?r=17"];
+const CLASSIC = [B + "assets/vendor/lenis/lenis.min.js", B + "assets/js/content.js?r=18"];
 const MODULES = [B + "assets/js/page2.js?r=24", B + "assets/js/gallery5.js?r=12", B + "assets/js/footprint.js?r=3", B + "assets/js/particles.js?r=24", B + "assets/js/final.js?r=5", B + "assets/js/tfx.js?r=8"];
 const AFTER = [B + "assets/js/v2.js?r=4", B + "assets/js/forms.js?r=2", B + "assets/js/showcase.js?r=1"];
 
@@ -32,8 +32,21 @@ async function start() {
   for (const s of AFTER) await loadClassic(s);
 }
 
+// client round (12-24): "is there any way we can play the hero video slower?" Both layers of the film play at 0.7x; set again
+// whenever a video (re)loads its source, since loading resets the rate
+const FILM_RATE = 0.7;
+function slowFilm() {
+  const set = (v: HTMLVideoElement) => { v.defaultPlaybackRate = FILM_RATE; v.playbackRate = FILM_RATE; };
+  document.querySelectorAll<HTMLVideoElement>(".film video").forEach(set);
+  document.addEventListener("loadedmetadata", (e) => {
+    const v = e.target as HTMLElement;
+    if (v instanceof HTMLVideoElement && v.closest(".film")) set(v);
+  }, true);
+}
+
 export default function App() {
   useEffect(() => {
+    slowFilm();
     start();
   }, []);
   return (

@@ -1,4 +1,4 @@
-import { PILLARS, NUMBERS, WORLDS, HUB, B } from "../data";
+import { PILLARS, NUMBERS, WORLDS, B } from "../data";
 import { Arrow, Acc } from "../components/ui";
 
 /** Block 4, What RASA does: the one sentence, then the three parts side by side (they rise in turn and tilt: v2.js). */
@@ -7,8 +7,9 @@ export function WhatWeDo() {
     <section className="pillars pillars-v3" id="ecosystem" aria-labelledby="pl-h">
       <div className="wrap">
         <p className="eyebrow">What we do</p>
-        <h2 id="pl-h" className="pl-lede">RASA creates original live experiences and builds the technology to scale them around the world. <span className="pl-soft">Bringing software, creative and production together to connect people and build lasting communities.</span></h2>
-        <div className="pl-grid">
+        {/* client round (12-24): the first sentence only ("Bringing software, creative and production together..." is cut) */}
+        <h2 id="pl-h" className="pl-lede">RASA creates original live experiences and builds <br />the technology to scale them around the world.</h2>
+        <div className="pl-grid n4">
           {PILLARS.map((p, i) => (
             <a key={p.n} className={`pl-card${("contain" in p && p.contain) ? " pl-ui" : ""}`} href={p.href} style={{ "--i": i } as React.CSSProperties}>
               <span className="pl-ph">{("fx" in p && p.fx) ? <span className="pl-tfx" data-tfx={p.fx as string} /> : <img src={p.img} alt="" loading="lazy" decoding="async" />}</span>
@@ -77,9 +78,7 @@ export function Experiences() {
                 <h3 className="w-t">{w.name}</h3>
                 <p className="w-place">{w.place}</p>
                 <p className="w-d">{w.d}</p>
-                <ul className="w-stats">
-                  {w.stats.map(([b, t]) => <li key={t}><b>{b}</b>{t}</li>)}
-                </ul>
+                {/* client round (12-24): no metrics on the IPs (Thrill City, Pier Play, Portalverse, Monuments) */}
                 {w.href && <a className="link" href={w.href}>View case study <Arrow /></a>}
               </div>
             </article>
@@ -145,7 +144,7 @@ function Ophelia() {
 
 /** Tabulah: the hub of what it unifies (cycling, v2.js) beside the real product (dashboard and ticketing app). */
 export function Tabulah() {
-  const R = 78;
+
   return (
     <section className="tabulah" id="tabulah" aria-labelledby="tab-h">
       <div className="wrap tab-grid">
@@ -164,34 +163,7 @@ export function Tabulah() {
           <figcaption>Tabulah: the event dashboard and the guest's ticketing app.</figcaption>
         </figure>
         </div>
-        <div className="tab-row">
-          <div className="hub-col">
-            <div className="tab-hub" aria-label="Tabulah unifies these tools in one platform">
-              <p className="hub-core"><span>Tabulah</span><small>one platform</small></p>
-              <svg className="hub-lines" viewBox="-100 -100 200 200" aria-hidden="true">
-                {HUB.map((_, k) => {
-                  const a = (k / HUB.length) * Math.PI * 2 - Math.PI / 2;
-                  return <line key={k} x1="0" y1="0" x2={(Math.cos(a) * R).toFixed(2)} y2={(Math.sin(a) * R).toFixed(2)} style={{ "--k": k } as React.CSSProperties} />;
-                })}
-                <circle r={R} />
-              </svg>
-              <ul className="hub-nodes">
-                {HUB.map((h, k) => (
-                  <li key={h.t} style={{ "--k": k } as React.CSSProperties}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={h.i} /></svg>
-                    <span>{h.t}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="hub-detail" aria-live="polite"><p className="hd-k">01 / 08</p><p className="hd-t">Ticketing &amp; RSVP</p><p className="hd-d">Free RSVP and paid ticketing, set up in minutes for high-end, community-driven events.</p></div>
-          </div>
-          {/* Chloe, 2026-12-09: a second product shot under the graphic, so the hub row shows the tech too */}
-          <figure className="tab-shot tab-shot2">
-            <img src={`${B}assets/img/final/tabulah/sales-reporting.webp`} alt="Tabulah's sales reporting, with Ophelia's ticket forecast" loading="lazy" decoding="async" width={1580} height={960} />
-            <figcaption>Live sales reporting, with Ophelia's ticket forecast.</figcaption>
-          </figure>
-        </div>
+        {/* client round (12-24): the hub infographic and the Ophelia sales dashboard are cut; the LAFW dashboard above stays */}
         </>
         )}
         {/* Chloe (12-11): the six capabilities and the metrics live on the Tabulah page only; the landing stays short */}

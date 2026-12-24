@@ -86,14 +86,17 @@ export const VENUES = [
   { src: `${F}/venues/h-lorenzo.webp`, t: "H. Lorenzo", p: "Los Angeles" },
 ];
 
+// client round (12-24): shorter headers, the Tabulah card shows the product photo with the partner logos (Drive, cut out),
+// and a fourth card for the venues
 export const PILLARS = [
-  { n: "/01 RASA Creates", t: "Original entertainment built to travel.", d: "We create original festivals and live entertainment brands, with formats built to grow across cities.", go: "See the IPs", href: "#universes", img: `${R}/pier-play-crowd.webp` },
-  { n: "/02 Atelier by RASA", t: "Brand strategy and live production.", d: "We design and produce experiences for brands, using the creative expertise, technology and production capabilities behind our own events.", go: "About Atelier", href: `${B}pages/atelier.html`, img: `${R}/stats-google-hd-t8VwnFEH.webp` },
-  { n: "/03 Tabulah", t: "The technology behind every RASA experience.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah/phones-passes.webp`, contain: true, fx: "passes" },
+  { n: "/01 RASA Creates", t: "Original entertainment.", d: "We create original festivals and live entertainment brands, with formats built to grow across cities.", go: "See the IPs", href: "#universes", img: `${R}/pier-play-crowd.webp` },
+  { n: "/02 Atelier by RASA", t: "Strategy and production.", d: "We design and produce experiences for brands, using the creative expertise, technology and production capabilities behind our own events.", go: "About Atelier", href: `${B}pages/atelier.html`, img: `${R}/stats-google-hd-t8VwnFEH.webp` },
+  { n: "/03 Tabulah", t: "Technology that scales.", d: "Tabulah brings ticketing, CRM, guest lists and marketing into one platform. We built it to run our own experiences, automate operations and grow our communities across cities.", go: "About Tabulah", href: `${B}pages/tabulah.html`, img: `${F}/tabulah/phones-logos.webp`, contain: true },
+  { n: "/04 Venues", t: "Iconic venues.", d: "From the Transamerica Pyramid Center and the Santa Monica Pier to Six Flags Magic Mountain and Cove Beach in Dubai, we bring experiences to landmark places.", go: "See the venues", href: "#footprint", img: `${F}/cases/transamerica/01-transamerica-pyramid.webp` },
 ];
 
 export const NUMBERS = [
-  { v: 200, s: "+", k: "Events delivered" },
+  { v: 200, s: "+", k: "Experiences" },   // client round (12-24): was "Events delivered"
   { v: 12, s: "+", k: "Cities across three regions" },
   { v: 137, s: "K+", k: "Community members" },
   { v: 1, s: "B+", k: "Social reach and impressions" },
@@ -106,18 +109,6 @@ export const WORLDS: World[] = [
   { name: "Pier Play", place: "Los Angeles · San Francisco · San Diego", d: "Pier Play is RASA's signature waterfront music festival, turning piers into open-air playgrounds with immersive art and premium hospitality.", stats: [["6", "consecutive sell-outs"], ["800%", "growth"], ["7.5M+", "social impressions"]], video: `${R}/pierplay-bg.mp4`, poster: `${R}/pier-play-crowd.webp`, href: `${B}pages/case-pier-play.html` },
   { name: "Portalverse", place: "L.A. Convention Center", d: "An entertainment experience built around the imagination of fan culture. Portalverse brings live music, creative production and cosplay together as L.A. Comic Con's official afterparty.", stats: [["150K", "attendees at Comic Con"], ["2", "years running strong"], ["95%", "want to come back"]], img: `${R}/portalverse.webp`, href: `${B}pages/case-portalverse.html` },
   { id: "monuments", name: "Monuments", place: "Palace of Fine Arts · Eiffel Tower · Transamerica Pyramid", d: "A global series transforming iconic landmarks into one-night-only, deeply sensory experiences. Bringing live entertainment, immersive production and art into the world's most remarkable spaces.", stats: [["6.7K", "people at the sold-out debut"], ["3+", "landmarks"]], img: `${R}/monuments-slide-02-BZnP82WB.jpg` },
-];
-
-/** Tabulah's hub: the tools it brings together (the descriptions cycle in v2.js). */
-export const HUB = [
-  { t: "Ticketing & RSVP", i: "M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" },
-  { t: "Guest lists", i: "M4 6h16M4 12h16M4 18h10" },
-  { t: "CRM", i: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" },
-  { t: "Segmentation", i: "M12 3v9l7 4M12 12 5 16M12 3a9 9 0 1 0 .01 0" },
-  { t: "Real-time engagement", i: "M13 3 5 14h6l-1 7 8-11h-6z" },
-  { t: "Marketing outreach", i: "M4 10v4l11 5V5zM15 9h3a3 3 0 0 1 0 6h-3" },
-  { t: "Smart check-in", i: "M5 12l4 4 10-10" },
-  { t: "Loyalty & upsells", i: "M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z" },
 ];
 
 export const CASES = [
@@ -152,9 +143,4 @@ export const TAB_FEATS = [
   { t: "Guest messaging, email & SMS", d: "Personalized, one-to-one engagement at the moments that matter.", img: `${B}assets/img/final/tabulah/messaging.webp`, fx: "message" },
   { t: "Upsells & memberships", d: "Upgrades, loyalty programs and rewards that bring repeat guests back.", img: `${B}assets/img/final/tabulah/upsells.webp`, fx: "upsell" },
   { t: "Smart check-in & attendee profiling", d: "Guest insights captured at the door and throughout the event, enriching every profile.", img: `${B}assets/img/final/tabulah/check-in.webp`, fx: "checkin" },
-];
-export const TAB_RESULTS = [
-  { v: "+36%", k: "Sales uplift", d: "Through top-of-funnel optimization, re-engagement and network referrals." },
-  { v: "5x", k: "User growth", d: "Communities grow far faster than with traditional RSVP tools." },
-  { v: "40%", k: "Workflow automation", d: "Marketing, outreach, data and reservations, now automated." },
 ];

@@ -8,8 +8,8 @@ export function Moments() {
       <div className="gal-pin">
         <div className="gal-copy wrap">
           <p className="eyebrow">The bigger picture</p>
-          <h2 id="mo-h" className="h2">Culture-defining<br /><Acc>live experiences.</Acc></h2>
-          <p className="mo-d">One mission: built to scale joy for people around the world.</p>
+          {/* client round (12-24): "Connecting people and places"; "One mission: built to scale joy..." is cut */}
+          <h2 id="mo-h" className="h2">Connecting people <br /><Acc>and places.</Acc></h2>
         </div>
         <div className="gal-stage"><div className="gal-ring" data-gal /></div>
       </div>
@@ -35,7 +35,7 @@ export function Atelier() {
 }
 
 /** Case studies after Atelier, as photo cards (the original rasaworld.com layout). */
-const LIST = import.meta.env.VITE_VARIANT === "v2";
+const LIST = false; // client round (12-24): V2 is A with another headline, the same case grid
 
 export function Work() {
   return (

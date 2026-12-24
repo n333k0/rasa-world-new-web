@@ -45,7 +45,8 @@ export function Header() {
  * line to its point on the globe (the HUD; hover one to light its place).
  */
 // /final-v2/ shows the three phases one over the other (site-v3); /final/ shows them as one slider
-const TRI = import.meta.env.VITE_VARIANT === "v2";
+const V2H = import.meta.env.VITE_VARIANT === "v2";
+const TRI = false; // client round (12-24): V2 is A with another headline, no photo phases
 
 export function Hero() {
   return (
@@ -79,9 +80,16 @@ export function Hero() {
           ) : null /* /final/ (Chloe, doc "Neeko 5.0"): no photo cards in the intro, the film closes straight into the world */}
         </div>
         <div className="hero-copy">
-          {import.meta.env.VITE_VARIANT ? (
+          {/* client round (12-24): two versions test the hero line. V1 (/final/): "The platform for scaling live experiences."
+              V2 (/final-v2/): "Built to scale joy around the world." The line under it is cut in both. */}
+          {V2H ? (
+          <h1 className="hero-t" aria-label="Built to scale joy around the world.">
+            <span className="ln"><span>Built to scale joy{" "}</span></span>
+            <span className="ln"><span><Acc>around the world.</Acc></span></span>
+          </h1>
+          ) : import.meta.env.VITE_VARIANT === "c" ? (
           <h1 className="hero-t hero-logo">
-            {/* Chloe (12-11): the RASA logo in place of the headline (B and C) */}
+            {/* Chloe (12-11): the RASA logo in place of the headline (C) */}
             <span className="logo" role="img" aria-label="RASA" />
           </h1>
           ) : (
@@ -92,7 +100,6 @@ export function Hero() {
             <span className="ln hm" aria-hidden="true"><span><Acc>experiences.</Acc></span></span>
           </h1>
           )}
-          <p className="hero-sub">Bringing people together through original real-world experiences. Powered by our own software. Built to scale joy around the world.</p>
           <div className="hero-ctas">
             <a className="cta-ghost" href="#welcome" data-glide="4.2">Enter RASA World <ArrowDown /></a>
           </div>
@@ -106,7 +113,7 @@ export function Hero() {
           <p className="eyebrow">Welcome to</p>
           <p className="after-t">RASA World</p>
           {/* Neeko 6.0: A's headline now carries "The platform for scaling live experiences.", so it is cut here (B and C keep it) */}
-          <p className="after-d">Where technology and entertainment collide.{import.meta.env.VITE_VARIANT ? <>{" "}<br />The platform for scaling live experiences.</> : null}</p>
+          <p className="after-d">Where technology and entertainment collide.{import.meta.env.VITE_VARIANT === "c" ? <>{" "}<br />The platform for scaling live experiences.</> : null}</p>
         </div>
         <nav className="hud" aria-label="The three parts of RASA World">
           {HUD.map((h) => (

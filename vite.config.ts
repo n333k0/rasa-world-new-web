@@ -12,7 +12,10 @@ export default defineConfig({
     name: "og-variant",
     transformIndexHtml: (h) => {
       const v = process.env.VITE_VARIANT;
-      return h.replace(/__OGDIR__/g, v === "v2" ? "final-v2" : v === "c" ? "final-c" : "final").replace(/__OGIMG__/g, v === "v2" ? "home-b" : v === "c" ? "home-c" : "home");
+      // client round (12-24): V1 and V2 test the hero line, so each build's description carries its own line
+      const line = v === "v2" ? "Built to scale joy around the world." : "The platform for scaling live experiences.";
+      return h.replace(/__OGDIR__/g, v === "v2" ? "final-v2" : v === "c" ? "final-c" : "final").replace(/__OGIMG__/g, v === "c" ? "home-c" : "home")
+        .replace(/__HEROLINE__/g, line);
     },
   }],
 });
