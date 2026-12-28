@@ -1,4 +1,4 @@
-import { CASES, FOOT_COLS, B } from "../data";
+import { CASES, CASES_V3, FOOT_COLS, FOOT_COLS_V3, V3, B } from "../data";
 import { Arrow, Acc, Lockup } from "../components/ui";
 
 /** The bigger picture: a ring of moments that turns with the scroll; each photo opens big (gallery5.js, page2.js). */
@@ -23,10 +23,15 @@ export function Atelier() {
     <section className="close" id="brief" aria-labelledby="close-h">
       <div className="wrap close-in">
         <p className="close-lock"><Lockup /></p>
+        {V3 ? <>
+        <h2 id="close-h" className="close-t">Iconic experiences for the world's <br /><Acc>most exciting brands.</Acc></h2>
+        <p className="close-d">Atelier by RASA brings brands to our community, or builds new experiences with them, powered by our creative playbook and our own technology.</p>
+        </> : <>
         <h2 id="close-h" className="close-t">Iconic events for the world's <br /><Acc>most memorable brands.</Acc></h2>
         <p className="close-d">RASA designs live brand experiences, from targeted activations to full productions, powered by our own creative playbook, production expertise, and proprietary technology.</p>
+        </>}
         <div className="hero-ctas">
-          <a className="cta" href={`${B}pages/start-your-event.html`}>Start your event brief <Arrow /></a>
+          <a className="cta" href={`${B}pages/start-your-event.html`}>{V3 ? "Work with us" : "Start your event brief"} <Arrow /></a>
           <a className="cta-ghost" href={`${B}pages/contact.html`}>Contact us</a>
         </div>
       </div>
@@ -63,7 +68,7 @@ export function Work() {
           </ol>
         ) : (
         <ul className="wc-grid">
-          {CASES.map((c) => (
+          {(V3 ? CASES_V3 : CASES).map((c) => (
             <li key={c.slug}>
               <a className="wc" href={`${B}pages/case-${c.slug}.html`}>
                 <span className="wc-ph"><img src={c.img} alt="" loading="lazy" decoding="async" /></span>
@@ -95,8 +100,8 @@ export function Footer() {
       <div className="wrap">
         <div className="foot-top">
           <div className="foot-brand">
-            <Lockup />
-            <p className="foot-atelier">Powering legendary events at the world's most memorable brands.</p>
+            {V3 ? <span className="logo foot-logo" role="img" aria-label="RASA" /> : <Lockup />}
+            <p className="foot-atelier">{V3 ? "A global network of people, places and experiences." : "Powering legendary events at the world's most memorable brands."}</p>
           </div>
           <form className="news" data-form="newsletter">
             <label htmlFor="nl">Newsletter</label>
@@ -105,7 +110,7 @@ export function Footer() {
           </form>
         </div>
         <div className="foot-cols">
-          {FOOT_COLS.map((c) => (
+          {(V3 ? FOOT_COLS_V3 : FOOT_COLS).map((c) => (
             <div key={c.k}>
               <p className="fk">{c.k}</p>
               {c.links.map(([t, h]) => {
@@ -117,7 +122,7 @@ export function Footer() {
           ))}
         </div>
         <div className="foot-base">
-          <span>© 2026 Atelier by RASA · Crafted in Los Angeles, connected worldwide</span>
+          <span>© 2026 {V3 ? "RASA World" : "Atelier by RASA"} · Crafted in Los Angeles, connected worldwide</span>
           <span><a href={`${B}pages/terms.html#privacy`}>Privacy</a> · <a href={`${B}pages/terms.html`}>Terms</a></span>
         </div>
       </div>

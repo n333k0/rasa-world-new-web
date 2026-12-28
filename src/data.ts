@@ -5,6 +5,9 @@
 const R = `${import.meta.env.BASE_URL}assets/img/rw`;
 /** Where the site lives ("./": works at a domain's root and in a sub-folder, e.g. GitHub Pages). */
 export const B = import.meta.env.BASE_URL;
+/** /final-v3/ (Ahmad, call of 12-28): the slimmed-down version that goes live first. One network of people, places and
+ *  experiences, our own technology underneath; no "events", "production", "entertainment" or "venues" in the copy. */
+export const V3 = import.meta.env.VITE_VARIANT === "v3";
 const F = `${B}assets/img/final`;
 
 export const NAV = [
@@ -26,6 +29,15 @@ export const PAGES = [
   { label: "Calendar", href: `${B}pages/event-calendar.html` },
 ];
 
+export const NAV_PAGES = V3 ? PAGES.filter((p) => p.label !== "Tabulah") : PAGES;
+
+/** V3: one button for everyone who wants in, then a door for people, brands and places. */
+export const ACCESS = [
+  { k: "People", t: "Join the community", d: "Experiences, friends and the places that bring them together.", href: "https://www.rasa.fyi", ext: true },
+  { k: "Brands", t: "Work with us", d: "Reach our community, or create a new experience together.", href: `${B}pages/start-your-event.html` },
+  { k: "Places", t: "Partner your space", d: "Bring our network to your space.", href: `${B}pages/contact.html` },
+];
+
 export const EVENT = { name: "Nights of Wonder", where: "Transamerica Pyramid", when: "Dec 10–27", href: "#monuments" };
 
 export const HERO = {
@@ -41,6 +53,13 @@ export const HUD = [
   { k: "/01", t: "RASA Creates", d: "Original entertainment built to travel.", href: "#universes", ll: "-118.24,34.05", pos: "a" },
   { k: "/02", t: "Atelier by RASA", d: "Brand strategy and live production.", href: `${B}pages/atelier.html`, ll: "-0.13,51.51", pos: "b" },
   { k: "/03", t: "Tabulah", d: "The technology behind every RASA experience.", href: "#tabulah", ll: "-46.63,-23.55", pos: "c" },
+];
+
+/** V3: the three dimensions on the world; experiences are where they meet, our technology connects them. */
+export const HUD_V3 = [
+  { k: "/01", t: "People", d: "A global community that brings its friends.", href: "#moments", ll: "-118.24,34.05", pos: "a" },
+  { k: "/02", t: "Places", d: "The world's most iconic places.", href: "#footprint", ll: "-0.13,51.51", pos: "b" },
+  { k: "/03", t: "Experiences", d: "Curated around the world, powered by our own technology.", href: "#universes", ll: "-46.63,-23.55", pos: "c" },
 ];
 
 /** The intro block: one card, three lines that slide on their own (Atlas Card reference). */
@@ -95,6 +114,13 @@ export const PILLARS = [
   { n: "/04 Venues", t: "Iconic venues.", d: "From the Transamerica Pyramid Center and the Santa Monica Pier to Six Flags Magic Mountain and Cove Beach in Dubai, we bring experiences to landmark places.", go: "See the venues", href: "#footprint", img: `${F}/cases/transamerica/01-transamerica-pyramid.webp` },
 ];
 
+export const PILLARS_V3 = [
+  { n: "/01 Experiences", t: "A global network of experiences.", d: "We create and curate a global network of experiences around the world, in the places people want to be.", go: "See the experiences", href: "#universes", img: `${R}/pier-play-crowd.webp` },
+  { n: "/02 Brands", t: "The most exciting brands.", d: "We work with the most exciting brands in the world, to bring our people to them or to build new experiences together.", go: "About Atelier", href: `${B}pages/atelier.html`, img: `${R}/clickup-2-B3KglfsG.webp` },
+  { n: "/03 Technology", t: "Built for our people.", d: "We build our own technology, so we can serve our community and our brands better than anyone out there.", img: `${F}/tabulah/phones-logos.webp`, contain: true },
+  { n: "/04 Places", t: "Iconic places.", d: "From the Transamerica Pyramid Center and the Santa Monica Pier to Six Flags Magic Mountain and Cove Beach in Dubai, we bring our community to landmark places.", go: "See the places", href: "#footprint", img: `${F}/cases/transamerica/01-transamerica-pyramid.webp` },
+] as { n: string; t: string; d: string; go?: string; href?: string; img: string; contain?: boolean }[];
+
 export const NUMBERS = [
   { v: 200, s: "+", k: "Experiences" },   // client round (12-24): was "Events delivered"
   { v: 12, s: "+", k: "Cities across three regions" },
@@ -111,6 +137,12 @@ export const WORLDS: World[] = [
   { id: "monuments", name: "Monuments", place: "Palace of Fine Arts · Eiffel Tower · Transamerica Pyramid", d: "A global series transforming iconic landmarks into one-night-only, deeply sensory experiences. Bringing live entertainment, immersive production and art into the world's most remarkable spaces.", stats: [["6.7K", "people at the sold-out debut"], ["3+", "landmarks"]], img: `${R}/monuments-slide-02-BZnP82WB.jpg` },
 ];
 
+export const WORLDS_V3: World[] = WORLDS.map((w) =>
+  w.name === "Pier Play" ? { ...w, video: undefined, poster: undefined, img: `${F}/carousel/pier-play-8104.webp`, d: "Pier Play is RASA's signature waterfront music festival, turning piers into open-air playgrounds with immersive art and hospitality." }
+  : w.name === "Portalverse" ? { ...w, d: "An experience built around the imagination of fan culture. Portalverse brings live music, art and cosplay together as L.A. Comic Con's official afterparty." }
+  : w.name === "Monuments" ? { ...w, d: "A global series turning iconic landmarks into one-night-only, deeply sensory experiences, with live music and immersive art in the world's most remarkable spaces." }
+  : w);
+
 export const CASES = [
   { slug: "hawkefest-2026", k: "Santa Monica Pier, CA", t: "Hawkefest 2026: a Renaissance takeover of the Santa Monica Pier", img: `${R}/hawkefest-card.webp` },
   { slug: "hlorenzo-mowalola-miss-sixty", k: "H. Lorenzo, Los Angeles", t: "H. Lorenzo: Mowalola × Miss Sixty launch", img: `${R}/hlorenzo-mowalola-cover.webp` },
@@ -125,6 +157,22 @@ export const CASES = [
   { slug: "lafw", k: "W Hotel Hollywood", t: "LA Fashion Week 2025: the official afterparty", img: `${R}/case-lafw-C8hyXqqN.webp` },
   { slug: "clickup", k: "Nightingale, Los Angeles", t: "ClickUp at the LA Tech Week closing party", img: `${R}/clickup-3-BnDIYDXu.webp` },
 ];
+
+/** V3: every case card is a clean photo, no logo collage (Ahmad: "just a really good picture"). */
+const CASE_PHOTO: Record<string, string> = {
+  "hawkefest-2026": "hawkefest-knights.webp", "hlorenzo-mowalola-miss-sixty": "hlorenzo-Mowalola_6.webp", "google-visitor-experience": "google-1-C3mwkoBj.webp",
+  portalverse: "portalverse-1-uBt7Lbkn.webp", delta: "delta-3.webp", "honey-birdette": "honeybirdette-3-6931LT7F.webp", rivian: "rivian-3-CYfx55qM.webp",
+  "aston-martin": "astonmartin-1-BG9StIsc.webp", "pier-play": "pierplay-1-Cyg1Hpis.webp", "thrill-city": "thrillcity-3-Bvi9qofL.webp",
+  lafw: "lafw-4-ByLqIkyz.webp", clickup: "clickup-1-shk3Q79V.webp",
+};
+export const CASES_V3 = CASES.map((c) => ({ ...c, img: `${R}/${CASE_PHOTO[c.slug] || ""}` }));
+
+export const FOOT_COLS_V3 = [
+  { k: "RASA World", links: [["Home", "#top"], ["Experiences", "#universes"], ["Iconic places", "#footprint"], ["For brands: Atelier by RASA", `${B}pages/atelier.html`]] },
+  { k: "About", links: [["Our story", `${B}pages/our-story.html`], ["Our values", `${B}pages/our-values.html`], ["Press", `${B}pages/press.html`]] },
+  { k: "Work", links: [["Case studies", `${B}pages/case-studies.html`], ["Calendar", `${B}pages/event-calendar.html`]] },
+  { k: "Get in touch", links: [["Join the community", "https://www.rasa.fyi"], ["Work with us", `${B}pages/start-your-event.html`], ["Contact", `${B}pages/contact.html`], ["Instagram", "https://www.instagram.com/rasa.us/"], ["LinkedIn", "https://www.linkedin.com/company/rasa-group-us/"]] },
+] as { k: string; links: [string, string][] }[];
 
 export const FOOT_COLS = [
   { k: "What we do", links: [["RASA World home", "#top"], ["Our corporate events: Atelier by RASA", `${B}pages/atelier.html`], ["Event technology", `${B}pages/tabulah.html`], ["Our ecosystem & IPs", "#universes"]] },

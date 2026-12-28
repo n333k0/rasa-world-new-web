@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { SLIDES, SLATE, VENUES, B } from "../data";
+import { SLIDES, SLATE, VENUES, V3, B } from "../data";
 import { Arrow, Acc } from "../components/ui";
 
 const DUR = 5200; // ms per slide
@@ -111,7 +111,7 @@ export function Slate() {
       <div className="wrap slate-in">
         {/* client round (12-24): "Building a new kind of social entertainment." is the statement; "From tabula rasa, a clean slate.",
             "Driving cultural phenomena around the world." and "Values first. Community-driven." are cut */}
-        <h2 id="slate-h" className="slate-t">Building a new kind of <br /><Acc>social entertainment.</Acc></h2>
+        <h2 id="slate-h" className="slate-t">Building a new kind of <br /><Acc>{V3 ? "social network." : "social entertainment."}</Acc></h2>
       </div>
     </section>
   );
@@ -168,18 +168,18 @@ export function Footprint() {
           {CITIES.map(([n]) => <li key={n}>{n}</li>)}
         </ul>
       </div>
-      <div className="venues" aria-label="Iconic venues RASA has activated">
+      <div className="venues" aria-label={V3 ? "Iconic places" : "Iconic venues RASA has activated"}>
         <div className="vn-head wrap">
-          <p className="eyebrow venues-k">Exclusive and iconic venues</p>
+          <p className="eyebrow venues-k">{V3 ? "Iconic places" : "Exclusive and iconic venues"}</p>
           <div className="vn-nav">
-            <button type="button" data-vn="-1" aria-label="Previous venues"><svg className="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg></button>
-            <button type="button" data-vn="1" aria-label="Next venues"><svg className="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg></button>
+            <button type="button" data-vn="-1" aria-label={V3 ? "Previous places" : "Previous venues"}><svg className="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg></button>
+            <button type="button" data-vn="1" aria-label={V3 ? "Next places" : "Next venues"}><svg className="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" /></svg></button>
           </div>
         </div>
         {/* every venue RASA has activated, over two lines that drift in opposite directions; drag, swipe, scroll or use the arrows */}
         {/* Chloe (12-11): one line of venues, faster, still driven by drag, swipe or the arrows */}
         {[0].map((r) => (
-          <div key={r} className="vn-row" data-vn-row={r} tabIndex={0} aria-label="Venues">
+          <div key={r} className="vn-row" data-vn-row={r} tabIndex={0} aria-label={V3 ? "Places" : "Venues"}>
             <ul className="vn-track">
               {[0, 1].map((k) =>
                 VENUES.map((v) => (

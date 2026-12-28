@@ -3,12 +3,12 @@ import { Header, Hero } from "./sections/Top";
 import { Slate, Footprint } from "./sections/Intro";
 import { WhatWeDo, Numbers, Experiences, Tabulah } from "./sections/Middle";
 import { Moments, Atelier, Work, Footer } from "./sections/Bottom";
-import { B } from "./data";
+import { B, V3 } from "./data";
 
 
 // The scroll scenes, the particle field, the hub and the forms are plain scripts in public/assets/js (the inner pages share
 // them). They read the page once it is on screen, so App starts them after the first render, in this order.
-const CLASSIC = [B + "assets/vendor/lenis/lenis.min.js", B + "assets/js/content.js?r=18"];
+const CLASSIC = [B + "assets/vendor/lenis/lenis.min.js", B + "assets/js/content.js?r=19"];
 const MODULES = [B + "assets/js/page2.js?r=24", B + "assets/js/gallery5.js?r=12", B + "assets/js/footprint.js?r=3", B + "assets/js/particles.js?r=24", B + "assets/js/final.js?r=5", B + "assets/js/tfx.js?r=8"];
 const AFTER = [B + "assets/js/v2.js?r=4", B + "assets/js/forms.js?r=2", B + "assets/js/showcase.js?r=1"];
 
@@ -56,11 +56,13 @@ export default function App() {
         {/* site-v3's order (owner, 2026-12-09); the intro lives inside the hero, over the film */}
         <Hero />
         <Slate />
-        <WhatWeDo />
+        {/* V3 (Ahmad, 12-28): what we do comes after the numbers, the world and the iconic places; the software stays off for now */}
+        {!V3 && <WhatWeDo />}
         <Numbers />
         <Footprint />
+        {V3 && <WhatWeDo />}
         <Experiences />
-        <Tabulah />
+        {!V3 && <Tabulah />}
         <Moments />
         <Atelier />
         <Work />

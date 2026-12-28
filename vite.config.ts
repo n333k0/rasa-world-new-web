@@ -14,7 +14,7 @@ export default defineConfig({
       const v = process.env.VITE_VARIANT;
       // client round (12-24): V1 and V2 test the hero line, so each build's description carries its own line
       const line = v === "v2" ? "Built to scale joy around the world." : "The platform for scaling live experiences.";
-      return h.replace(/__OGDIR__/g, v === "v2" ? "final-v2" : v === "c" ? "final-c" : "final").replace(/__OGIMG__/g, v === "c" ? "home-c" : "home")
+      return h.replace(/__OGDIR__/g, v === "v3" ? "final-v3" : v === "v2" ? "final-v2" : v === "c" ? "final-c" : "final").replace(/__OGIMG__/g, v === "v3" ? "home-v3" : v === "c" ? "home-c" : "home")
         .replace(/__HEROLINE__/g, line);
     },
   }],

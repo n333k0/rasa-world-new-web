@@ -1,18 +1,19 @@
+import { useEffect, useRef, useState } from "react";
 import { SLIDES } from "../data";
-import { PAGES, EVENT, HERO, HUD, B } from "../data";
+import { NAV_PAGES as PAGES, EVENT, HERO, HUD, HUD_V3, ACCESS, V3, B } from "../data";
 import { Arrow, ArrowDown, Acc } from "../components/ui";
 
 /** What's on (a thin line above the header) and the header that detaches into a floating pill (page2.js). */
 export function Header() {
   return (
     <>
-      <div className="ticker" role="region" aria-label="Upcoming events">
+      {!V3 && <div className="ticker" role="region" aria-label="Upcoming events">
         <div className="ticker-in">
           <a href={EVENT.href}>
             <b>{EVENT.name}</b> · {EVENT.where} · {EVENT.when} <span className="tk-cta">Tickets <Arrow /></span>
           </a>
         </div>
-      </div>
+      </div>}
       <header className="site-header">
         <div className="nbar">
           <a className="brand" href="#top" aria-label="RASA, back to the top"><span className="logo" aria-hidden="true" /></a>
@@ -22,7 +23,7 @@ export function Header() {
               <a key={l.label} href={l.href}><sup>/{String(i + 1).padStart(2, "0")}</sup>{l.label}</a>
             ))}
           </nav>
-          <a className="pill-cta d-cta" href={`${B}pages/start-your-event.html`}>Work with us <Arrow /></a>
+          {V3 ? <Access /> : <a className="pill-cta d-cta" href={`${B}pages/start-your-event.html`}>Work with us <Arrow /></a>}
           <button className="burger-btn" type="button" aria-expanded="false" aria-controls="m-nav" aria-label="Open menu">
             <span className="burger"><i /><i /></span>
           </button>
@@ -30,12 +31,43 @@ export function Header() {
             {PAGES.map((l, i) => (
               <a key={l.label} style={{ "--i": i } as React.CSSProperties} href={l.href}>{l.label}</a>
             ))}
+            {V3 ? ACCESS.map((a, i) => (
+              <a key={a.k} style={{ "--i": 7 + i } as React.CSSProperties} className={i ? "m-acc" : "pill-cta"} href={a.href} {...(a.ext ? { target: "_blank", rel: "noopener" } : {})}>{a.k}: {a.t} <Arrow /></a>
+            )) : <>
             <a style={{ "--i": 7 } as React.CSSProperties} className="m-ev" href={EVENT.href}>{EVENT.name} · {EVENT.where} · {EVENT.when}</a>
             <a style={{ "--i": 8 } as React.CSSProperties} className="pill-cta" href={`${B}pages/start-your-event.html`}>Work with us <Arrow /></a>
+            </>}
           </nav>
         </div>
       </header>
     </>
+  );
+}
+
+/** V3: "Access RASA World" opens three doors (people, brands, places) instead of a single brief form. */
+function Access() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e: Event) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", off); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", off); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  return (
+    <div className="acc-menu d-cta" ref={ref}>
+      <button type="button" className="pill-cta" aria-expanded={open} aria-controls="acc-pop" onClick={() => setOpen((o) => !o)}>Access RASA World <Arrow /></button>
+      <div className="acc-pop" id="acc-pop" hidden={!open}>
+        {ACCESS.map((a) => (
+          <a key={a.k} className="acc-i" href={a.href} {...(a.ext ? { target: "_blank", rel: "noopener" } : {})}>
+            <span className="acc-k">For {a.k.toLowerCase()}</span>
+            <span className="acc-t">{a.t} <Arrow /></span>
+            <span className="acc-d">{a.d}</span>
+          </a>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -82,7 +114,15 @@ export function Hero() {
         <div className="hero-copy">
           {/* client round (12-24): two versions test the hero line. V1 (/final/): "The platform for scaling live experiences."
               V2 (/final-v2/): "Built to scale joy around the world." The line under it is cut in both. */}
-          {V2H ? (
+          {V3 ? (
+          <h1 className="hero-t" aria-label="Connecting people in the world's most exciting places.">
+            {/* Ahmad (12-28): what we sell is the connection between people and places, not a mission statement */}
+            {/* desktop: two lines; phones: "Connecting people / in the world's / most exciting places." */}
+            <span className="ln"><span>Connecting people<span className="hd"> in the world's</span>{" "}</span></span>
+            <span className="ln hm" aria-hidden="true"><span>in the world's{" "}</span></span>
+            <span className="ln"><span><Acc>most exciting places.</Acc></span></span>
+          </h1>
+          ) : V2H ? (
           <h1 className="hero-t" aria-label="Built to scale joy around the world.">
             <span className="ln"><span>Built to scale joy{" "}</span></span>
             <span className="ln"><span><Acc>around the world.</Acc></span></span>
@@ -104,7 +144,7 @@ export function Hero() {
             <a className="cta-ghost" href="#welcome" data-glide="4.2">Enter RASA World <ArrowDown /></a>
           </div>
           <div className="logos logos-2" aria-label="Brands we have worked with">
-            <p className="logos-k">Partnering with the world's most recognized brands</p>
+            <p className="logos-k">{V3 ? "The brands and places in our world" : "Partnering with the world's most recognized brands"}</p>
             <div className="logos-row"><div className="logos-track" data-logos="0" /></div>
             <div className="logos-row rev"><div className="logos-track" data-logos="1" /></div>
           </div>
@@ -113,10 +153,10 @@ export function Hero() {
           <p className="eyebrow">Welcome to</p>
           <p className="after-t">RASA World</p>
           {/* Neeko 6.0: A's headline now carries "The platform for scaling live experiences.", so it is cut here (B and C keep it) */}
-          <p className="after-d">Where technology and entertainment collide.{import.meta.env.VITE_VARIANT === "c" ? <>{" "}<br />The platform for scaling live experiences.</> : null}</p>
+          <p className="after-d">{V3 ? "Where technology powers real connection." : "Where technology and entertainment collide."}{import.meta.env.VITE_VARIANT === "c" ? <>{" "}<br />The platform for scaling live experiences.</> : null}</p>
         </div>
-        <nav className="hud" aria-label="The three parts of RASA World">
-          {HUD.map((h) => (
+        <nav className="hud" aria-label={V3 ? "People, places and experiences" : "The three parts of RASA World"}>
+          {(V3 ? HUD_V3 : HUD).map((h) => (
             <a key={h.t} className={`hud-i hud-${h.pos}`} href={h.href} data-ll={h.ll}>
               <span className="hud-k">{h.k}</span>
               <span className="hud-t">{h.t}</span>

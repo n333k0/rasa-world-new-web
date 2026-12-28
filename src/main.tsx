@@ -9,4 +9,6 @@ document.documentElement.classList.add("fv2");
 // /final-c/ (VITE_VARIANT=c): A, with the Tabulah section built around Tristan's Ophelia graphic
 if (import.meta.env.VITE_VARIANT === "c") document.documentElement.classList.add("fc");
 
+if (import.meta.env.VITE_VARIANT === "v3") document.documentElement.classList.add("fv3");
+
 createRoot(document.getElementById("root")!).render(<App />);

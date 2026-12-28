@@ -1,4 +1,4 @@
-import { PILLARS, NUMBERS, WORLDS, B } from "../data";
+import { PILLARS, PILLARS_V3, NUMBERS, WORLDS, WORLDS_V3, V3, B } from "../data";
 import { Arrow, Acc } from "../components/ui";
 
 /** Block 4, What RASA does: the one sentence, then the three parts side by side (they rise in turn and tilt: v2.js). */
@@ -8,20 +8,25 @@ export function WhatWeDo() {
       <div className="wrap">
         <p className="eyebrow">What we do</p>
         {/* client round (12-24): the first sentence only ("Bringing software, creative and production together..." is cut) */}
-        <h2 id="pl-h" className="pl-lede">RASA creates original live experiences and builds <br />the technology to scale them around the world.</h2>
+        {V3
+          ? <h2 id="pl-h" className="pl-lede">RASA is building a global network of people, places <br />and experiences, powered by our own technology.</h2>
+          : <h2 id="pl-h" className="pl-lede">RASA creates original live experiences and builds <br />the technology to scale them around the world.</h2>}
         <div className="pl-grid n4">
-          {PILLARS.map((p, i) => (
-            <a key={p.n} className={`pl-card${("contain" in p && p.contain) ? " pl-ui" : ""}`} href={p.href} style={{ "--i": i } as React.CSSProperties}>
+          {(V3 ? PILLARS_V3 : PILLARS).map((p, i) => {
+            const Tag = p.href ? "a" : "div";   // V3: the technology card links nowhere while the software stays private
+            return (
+            <Tag key={p.n} className={`pl-card${("contain" in p && p.contain) ? " pl-ui" : ""}`} href={p.href} style={{ "--i": i } as React.CSSProperties}>
               <span className="pl-ph">{("fx" in p && p.fx) ? <span className="pl-tfx" data-tfx={p.fx as string} /> : <img src={p.img} alt="" loading="lazy" decoding="async" />}</span>
               <span className="pl-glare" aria-hidden="true" />
               <span className="pl-copy">
                 <span className="pl-n">{p.n}</span>
                 <span className="pl-t">{p.t}</span>
                 <span className="pl-d">{p.d}</span>
-                <span className="pl-go">{p.go} <Arrow /></span>
+                {p.go && <span className="pl-go">{p.go} <Arrow /></span>}
               </span>
-            </a>
-          ))}
+            </Tag>
+            );
+          })}
         </div>
       </div>
     </section>
@@ -52,17 +57,18 @@ export function Numbers() {
  * particles draw the planet waiting at the portal and the ring as it opens).
  */
 export function Experiences() {
-  const n = String(WORLDS.length).padStart(2, "0");
+  const LIST = V3 ? WORLDS_V3 : WORLDS;
+  const n = String(LIST.length).padStart(2, "0");
   return (
     <section className="universes" id="universes" aria-labelledby="uni-h">
       <div className="uni-intro wrap">
-        <p className="eyebrow">RASA Creates</p>
+        <p className="eyebrow">{V3 ? "Experiences" : "RASA Creates"}</p>
         <h2 id="uni-h" className="h2">RASA <Acc>Experiences.</Acc></h2>
         <p className="uni-d">Where original experiences become global brands.</p>
       </div>
       <div className="portals">
         <div className="portal-pin">
-          {WORLDS.map((w, i) => (
+          {LIST.map((w, i) => (
             <article
               key={w.name}
               className="world"
