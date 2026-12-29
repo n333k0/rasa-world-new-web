@@ -37,12 +37,13 @@ function v3Page(s: string) {
   s = s.replace(/<div><p class="fk">About<\/p>.*?<\/div>/, "");
   return s
     .replace(/<a style="--i:\d+" href="(tabulah|our-story)\.html">(Tabulah|About)<\/a>/g, "")
-    .replace(/<p style="(--i:\d+)" class="m-ev">.*?<\/p>/g, '<p style="$1" class="m-ev"><a href="https://www.rasa.fyi/events" target="_blank" rel="noopener">Pier Play San Diego · Broadway Pier · Jan 23, 2027</a></p>')
     .replaceAll('<a href="tabulah.html">Event technology</a>', "")
     .replaceAll("Our corporate events: Atelier by RASA", "For brands: Atelier by RASA")
     .replaceAll("Attend our community <span", "Join the <span").replaceAll(`<span class="nw">events ${AR}`, `<span class="nw">community ${AR}`)
     .replaceAll("© 2026 Atelier by RASA", "© 2026 RASA World")
-    .replaceAll("Attend our community events", "Join the community").replaceAll("https://www.rasa.fyi/events", "https://www.rasa.fyi");
+    .replaceAll("Attend our community events", "Join the community").replaceAll("https://www.rasa.fyi/events", "https://www.rasa.fyi")
+    // last on purpose: the line above would strip /events from this ticket link
+    .replace(/<p style="(--i:\d+)" class="m-ev">.*?<\/p>/g, '<p style="$1" class="m-ev"><a href="https://www.rasa.fyi/events" target="_blank" rel="noopener">Pier Play San Diego · Broadway Pier · Jan 23, 2027</a></p>');
 }
 
 // The website lives in public/ as finished HTML, CSS and JS: Vite serves and copies it exactly as it is.
