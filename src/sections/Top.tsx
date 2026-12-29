@@ -7,13 +7,13 @@ import { Arrow, ArrowDown, Acc } from "../components/ui";
 export function Header() {
   return (
     <>
-      {!V3 && <div className="ticker" role="region" aria-label="Upcoming events">
+      <div className="ticker" role="region" aria-label="Upcoming events">
         <div className="ticker-in">
-          <a href={EVENT.href}>
+          <a href={EVENT.href} {...(V3 ? { target: "_blank", rel: "noopener" } : {})}>
             <b>{EVENT.name}</b> · {EVENT.where} · {EVENT.when} <span className="tk-cta">Tickets <Arrow /></span>
           </a>
         </div>
-      </div>}
+      </div>
       <header className="site-header">
         <div className="nbar">
           <a className="brand" href="#top" aria-label="RASA, back to the top"><span className="logo" aria-hidden="true" /></a>
@@ -31,6 +31,7 @@ export function Header() {
             {PAGES.map((l, i) => (
               <a key={l.label} style={{ "--i": i } as React.CSSProperties} href={l.href}>{l.label}</a>
             ))}
+            {V3 && <a style={{ "--i": 6 } as React.CSSProperties} className="m-ev" href={EVENT.href} target="_blank" rel="noopener">{EVENT.name} · {EVENT.where} · {EVENT.when}</a>}
             {V3 ? ACCESS.map((a, i) => (
               <a key={a.k} style={{ "--i": 7 + i } as React.CSSProperties} className={i ? "m-acc" : "pill-cta"} href={a.href} {...(a.ext ? { target: "_blank", rel: "noopener" } : {})}>{a.k}: {a.t} <Arrow /></a>
             )) : <>

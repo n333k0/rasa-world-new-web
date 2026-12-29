@@ -39,7 +39,10 @@ export const ACCESS = [
   { k: "Places", t: "Partner your space", d: "Bring our network to your space.", href: `${B}pages/contact.html` },
 ];
 
-export const EVENT = { name: "Nights of Wonder", where: "Transamerica Pyramid", when: "Dec 10–27", href: "#monuments" };
+export const EVENT = V3
+  /* V3 (12-29): the next show, from RASA's own press page and the ticket page on rasa.fyi */
+  ? { name: "Pier Play San Diego", where: "Broadway Pier", when: "Jan 23, 2027", href: "https://www.rasa.fyi/events" }
+  : { name: "Nights of Wonder", where: "Transamerica Pyramid", when: "Dec 10–27", href: "#monuments" };
 
 export const HERO = {
   // served from the site itself (owner, 2026-12-09: the film went missing on a phone); same files as rasaworld.com
