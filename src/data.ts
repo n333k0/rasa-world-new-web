@@ -29,7 +29,8 @@ export const PAGES = [
   { label: "Calendar", href: `${B}pages/event-calendar.html` },
 ];
 
-export const NAV_PAGES = V3 ? PAGES.filter((p) => p.label !== "Tabulah") : PAGES;
+/** V3: Home first; no Tabulah (software off for now) and no About until it is rewritten (Ahmad, 12-29). */
+export const NAV_PAGES = V3 ? [{ label: "Home", href: "#top" }, ...PAGES.filter((p) => p.label !== "Tabulah" && p.label !== "About")] : PAGES;
 
 /** V3: one button for everyone who wants in, then a door for people, brands and places. */
 export const ACCESS = [
@@ -169,8 +170,7 @@ export const CASES_V3 = CASES.map((c) => ({ ...c, img: `${R}/${CASE_PHOTO[c.slug
 
 export const FOOT_COLS_V3 = [
   { k: "RASA World", links: [["Home", "#top"], ["Experiences", "#universes"], ["Iconic places", "#footprint"], ["For brands: Atelier by RASA", `${B}pages/atelier.html`]] },
-  { k: "About", links: [["Our story", `${B}pages/our-story.html`], ["Our values", `${B}pages/our-values.html`], ["Press", `${B}pages/press.html`]] },
-  { k: "Work", links: [["Case studies", `${B}pages/case-studies.html`], ["Calendar", `${B}pages/event-calendar.html`]] },
+  { k: "Work", links: [["Case studies", `${B}pages/case-studies.html`], ["Press", `${B}pages/press.html`], ["Calendar", `${B}pages/event-calendar.html`]] },
   { k: "Get in touch", links: [["Join the community", "https://www.rasa.fyi"], ["Work with us", `${B}pages/start-your-event.html`], ["Contact", `${B}pages/contact.html`], ["Instagram", "https://www.instagram.com/rasa.us/"], ["LinkedIn", "https://www.linkedin.com/company/rasa-group-us/"]] },
 ] as { k: string; links: [string, string][] }[];
 

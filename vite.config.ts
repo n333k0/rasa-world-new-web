@@ -8,13 +8,35 @@ const AR = '<svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9
 /** V3 (Ahmad, 12-28): the inner pages are static HTML shared by every build, so their menu and footer get the V3 edits
  *  here, in the dev server and in the build alike (Lovable runs both): no Tabulah in the menu, no event line,
  *  "Join the community", no "Event technology", © RASA World. */
+const ACCESS = [
+  ["people", "Join the community", "Experiences, friends and the places that bring them together.", "https://www.rasa.fyi", true],
+  ["brands", "Work with us", "Reach our community, or create a new experience together.", "start-your-event.html", false],
+  ["places", "Partner your space", "Bring our network to your space.", "contact.html", false],
+] as const;
+const ext = (e: boolean) => (e ? ' target="_blank" rel="noopener"' : "");
+/** the home's "Access RASA World" button, as static HTML for the inner pages (same classes, same three doors) */
+const ACCESS_D = `<div class="acc-menu d-cta"><button type="button" class="pill-cta" aria-expanded="false" aria-controls="acc-pop">Access RASA World ${AR}</button>`
+  + `<div class="acc-pop" id="acc-pop" hidden>${ACCESS.map(([k, t, d, h, e]) => `<a class="acc-i" href="${h}"${ext(e)}><span class="acc-k">For ${k}</span><span class="acc-t">${t} ${AR}</span><span class="acc-d">${d}</span></a>`).join("")}</div></div>`;
+// its toggle sits at the end of the page: inside the header row a script element takes a flex slot and pushes the burger out
+const ACCESS_JS = `<script>(()=>{const m=document.querySelector('.acc-menu');if(!m)return;const b=m.querySelector('button'),p=m.querySelector('.acc-pop');`
+  + `const set=o=>{p.hidden=!o;b.setAttribute('aria-expanded',o)};b.addEventListener('click',()=>set(p.hidden));`
+  + `document.addEventListener('pointerdown',e=>{if(!m.contains(e.target))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})()</script>`;
+const accessM = (i: number) => ACCESS.map(([k, t, , h, e], j) => `<a style="--i:${i + j}" class="${j ? "m-acc" : "pill-cta"}" href="${h}"${ext(e)}>${k[0].toUpperCase() + k.slice(1)}: ${t} ${AR}</a>`).join("");
+
 function v3Page(s: string) {
   s = s.replace(/<nav class="d-nav".*?<\/nav>/s, (nav) => {
     let n = 0;
-    return nav.replace(/<a href="tabulah\.html"[^>]*>.*?<\/a>/, "").replace(/<sup>\/\d\d<\/sup>/g, () => `<sup>/${String(++n).padStart(2, "0")}</sup>`);
+    return nav.replace(/<a href="tabulah\.html"[^>]*>.*?<\/a>/, "").replace(/<a href="our-story\.html"[^>]*>.*?<\/a>/, "")
+      .replace('aria-label="Pages">', 'aria-label="Pages"><a href="../"><sup>/00</sup>Home</a>')
+      .replace(/<sup>\/\d\d<\/sup>/g, () => `<sup>/${String(++n).padStart(2, "0")}</sup>`);
   });
+  // the header button and the phone menu's button: "Access RASA World", as on the home
+  s = s.replace(/<a class="pill-cta d-cta" href="start-your-event\.html">Work with us .*?<\/a>/, ACCESS_D).replace("</body>", ACCESS_JS + "</body>");
+  s = s.replace(/<a style="--i:(\d+)" class="pill-cta" href="start-your-event\.html">Work with us .*?<\/a><\/nav>/, (_m, i) => accessM(+i) + "</nav>");
+  // footer: the About column waits until those pages are rewritten
+  s = s.replace(/<div><p class="fk">About<\/p>.*?<\/div>/, "");
   return s
-    .replace(/<a style="--i:\d+" href="tabulah\.html">Tabulah<\/a>/g, "")
+    .replace(/<a style="--i:\d+" href="(tabulah|our-story)\.html">(Tabulah|About)<\/a>/g, "")
     .replace(/<p style="--i:\d+" class="m-ev">.*?<\/p>/g, "")
     .replaceAll('<a href="tabulah.html">Event technology</a>', "")
     .replaceAll("Our corporate events: Atelier by RASA", "For brands: Atelier by RASA")
