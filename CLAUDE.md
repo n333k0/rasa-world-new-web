@@ -52,6 +52,8 @@ Example of the right shape:
 - ONE link only (owner, 2026-12-15): https://n333k0.github.io/rasa-world/final/ (A, the big-headline hero). Never send
   final-v2/ (B), final-c/ (C), site.html or branch links to the client or the owner.
   Source: n333k0/rasa-world-new-web (`npx vite build`, then copy dist/ into rasa-world/final/). Always the site's own fonts.
+- Lovable copy (RASA's project 943ddba5, unpublished, V3 since 2026-12-29): it has the press section and Lovable's own
+  changes that main doesn't. Never copy this repo's main over it; send small patches only.
 - One session owns the site at a time. Before starting a round, `git fetch` both repos and check no other session is
   mid-round (two sessions did the 12-15 round in parallel and collided).
 - Log every client change in `docs/client-log.md` (rasa-world repo).
