@@ -77,7 +77,7 @@ export const SLIDES = [
 export const SLATE = [
   { src: `${F}/carousel/rasa-09-carles.webp`, cls: "s1", depth: 0.12 },
   { src: `${F}/carousel/main9.webp`, cls: "s2", depth: 0.2 },
-  { src: `${F}/carousel/thrill-city-6662.webp`, cls: "s3", depth: 0.1 },
+  { src: `${F}/carousel/thrill-city-6662-b.webp`, cls: "s3", depth: 0.1 },
   { src: `${F}/carousel/finca-delica-73.webp`, cls: "s4", depth: 0.24 },
   { src: `${F}/carousel/blondish-eiffel.webp`, cls: "s5", depth: 0.14 },
   { src: `${F}/carousel/pier-play-andrew-5.webp`, cls: "s6", depth: 0.22 },
@@ -154,7 +154,7 @@ export const CASES = [
   { slug: "portalverse", k: "Los Angeles", t: "Portalverse: L.A. Comic Con's official closing", img: `${R}/case-portalverse-Bd66J1Ry.webp` },
   { slug: "delta", k: "Miami", t: "Delta: celebrating 80 years of service in Miami", img: `${R}/delta-hero-collage.webp` },
   { slug: "honey-birdette", k: "Los Angeles", t: "Honey Birdette × Playboy's 'Club Honey'", img: `${R}/case-honeybirdette-Cv8kaL8w.webp` },
-  { slug: "rivian", k: "Los Angeles, CA", t: "Rivian during Frieze Los Angeles", img: `${R}/case-rivian-CJPJIk3o.webp` },
+  { slug: "rivian", k: "Los Angeles, CA", t: "Rivian during Frieze Los Angeles", img: `${R}/frieze-live-painting.webp` },
   { slug: "aston-martin", k: "Six Flags Magic Mountain", t: "Aston Martin Galpin", img: `${R}/astonmartin-3-BaHCbhlY.webp` },
   { slug: "pier-play", k: "Santa Monica Pier", t: "Pier Play at the Santa Monica Pier", img: `${R}/case-pierplay-BB06VCA4.webp` },
   { slug: "thrill-city", k: "Six Flags Magic Mountain", t: "Thrill City at Six Flags Magic Mountain", img: `${R}/case-sixflags-DLY0lQ8i.webp` },

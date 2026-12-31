@@ -10,7 +10,7 @@ import { B, V3 } from "./data";
 // them). They read the page once it is on screen, so App starts them after the first render, in this order.
 const CLASSIC = [B + "assets/vendor/lenis/lenis.min.js", B + "assets/js/content.js?r=19"];
 const MODULES = [B + "assets/js/page2.js?r=24", B + "assets/js/gallery5.js?r=12", B + "assets/js/footprint.js?r=3", B + "assets/js/particles.js?r=24", B + "assets/js/final.js?r=5", B + "assets/js/tfx.js?r=8"];
-const AFTER = [B + "assets/js/v2.js?r=4", B + "assets/js/forms.js?r=2", B + "assets/js/showcase.js?r=1"];
+const AFTER = [B + "assets/js/v2.js?r=4", B + "assets/js/forms.js?r=2", B + "assets/js/showcase.js?r=2"];
 
 // script tags rather than import(): Vite leaves public files alone this way, in development and in the build
 const loadClassic = (src: string, module = false) =>
